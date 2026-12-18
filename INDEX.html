@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm tra Tin học 10 – Ôn tập cuối kì I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --blue:#1d4ed8;--blue2:#2563eb;--blue-soft:#eef2ff;--ink:#0f172a;--muted:#64748b;
+  --line:#e2e8f0;--bg:#f1f5fb;--card:#fff;--green:#15803d;--green-soft:#dcfce7;
+  --red:#dc2626;--red-soft:#fee2e2;--amber:#b45309;--amber-soft:#fff7ed;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+code,pre,.mono{font-family:Consolas,'Cascadia Mono','Courier New',monospace}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.hd{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{width:54px;height:54px;flex:none;border-radius:14px;background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;box-shadow:0 6px 16px rgba(37,99,235,.3)}
+.hd-text{min-width:0;flex:1}
+.hd-title{font-weight:800;font-size:20px;letter-spacing:.2px;line-height:1.25}
+.hd-sub{color:var(--muted);font-size:14px}
+.hd-gv{color:var(--blue);font-size:13.5px;font-weight:600}
+.timer{flex:none;display:none;align-items:center;gap:8px;padding:8px 18px;border-radius:14px;background:var(--amber-soft);border:1px solid #fed7aa;color:#c2410c;font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+.timer.show{display:flex}
+.timer.low{background:var(--red-soft);border-color:#fecaca;color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+
+main{max-width:1180px;margin:0 auto;padding:28px 20px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.hidden{display:none!important}
+
+/* Start */
+.start{max-width:900px;margin:12px auto 0;padding:40px 42px}
+.start h1{text-align:center;margin:0 0 8px;font-size:34px;font-weight:800}
+.lead{text-align:center;color:var(--muted);margin:0 auto 26px;max-width:640px;font-size:16.5px}
+.lbl{display:block;font-weight:700;margin-bottom:8px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.mode{border:2px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff;text-align:left;transition:.15s;position:relative}
+.mode:hover{border-color:#93c5fd}
+.mode.on{border-color:var(--blue2);background:var(--blue-soft);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.mode .mt{font-weight:800;font-size:17px;color:var(--blue)}
+.mode .md{color:#334155;font-size:14px;margin-top:4px}
+.mode .tick{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;border:2px solid #cbd5e1;display:grid;place-items:center;font-size:13px;color:#fff}
+.mode.on .tick{background:var(--blue2);border-color:var(--blue2)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.inp{width:100%;padding:14px 16px;font:inherit;font-size:17px;border:1.5px solid var(--line);border-radius:14px;outline:none;transition:.15s}
+.inp:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.inp.err{border-color:var(--red)}
+.btn-main{width:100%;border:0;border-radius:14px;padding:16px;background:var(--blue);color:#fff;font-weight:800;font-size:19px;letter-spacing:.5px;box-shadow:0 8px 18px rgba(29,78,216,.28);transition:.15s}
+.btn-main:hover{background:#1e40af}
+.note{margin-top:22px;border:1.5px dashed #cbd5e1;border-radius:14px;padding:14px 20px;background:#f8fafc;color:#334155;font-size:15px}
+.note b{color:var(--ink)}
+.msg-err{color:var(--red);font-size:14px;margin:-14px 0 14px;min-height:0}
+
+.hist{max-width:1000px;margin:22px auto 0;padding:18px 24px}
+.hist summary{font-weight:800;font-size:17px;cursor:pointer;list-style:none}
+.hist summary::-webkit-details-marker{display:none}
+.hist summary::before{content:"▶";display:inline-block;margin-right:10px;font-size:13px;transition:.15s}
+.hist[open] summary::before{transform:rotate(90deg)}
+.htable{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px}
+.htable th,.htable td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+.htable th{color:var(--muted);font-weight:600}
+.empty{color:var(--muted);margin-top:12px}
+.btn-link{border:0;background:none;color:var(--red);font-size:14px;padding:6px 0;margin-top:8px}
+
+/* Exam */
+.info{padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.info .who{font-weight:700;font-size:17px}
+.info .who span{color:var(--blue)}
+.info .prog{color:var(--muted);font-size:14.5px}
+.sec-title{font-weight:800;font-size:18px;margin:26px 4px 12px;color:#1e293b}
+.q{padding:26px 30px;margin-bottom:22px}
+.qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.qno{background:var(--blue);color:#fff;border-radius:9px;padding:4px 12px;font-weight:800;font-size:14.5px}
+.chip{background:var(--blue-soft);color:#4338ca;border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;letter-spacing:.3px}
+.topic{margin-left:auto;color:var(--muted);font-size:13.5px;text-align:right}
+.stem{font-weight:700;font-size:18px;margin:0 0 6px}
+.stem-t{font-weight:600;font-size:17px;margin:6px 0}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 16px;font-size:15px;overflow:auto;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;background:#fff;font-size:16.5px;color:var(--ink);transition:.12s}
+.opt:hover{border-color:#93c5fd;background:#f8fbff}
+.opt .rd{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #94a3b8;margin-top:3px;display:grid;place-items:center}
+.opt .lt{flex:none;font-weight:800;color:var(--blue2);min-width:20px}
+.opt .tx{flex:1;word-break:break-word}
+.opt .tx.mono{font-size:15.5px}
+.opt.sel{border-color:var(--blue2);background:var(--blue-soft)}
+.opt.sel .rd{border-color:var(--blue2)}
+.opt.sel .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue2)}
+.tfrow{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:12px}
+.tfrow .lt{font-weight:800;color:var(--blue2);flex:none}
+.tfrow .tx{flex:1;font-size:16.5px;word-break:break-word}
+.tfbtns{display:flex;gap:8px;flex:none}
+.tfb{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 16px;font-weight:700;font-size:15px;color:#334155;transition:.12s}
+.tfb:hover{border-color:#93c5fd}
+.tfb.on.t{background:var(--green);border-color:var(--green);color:#fff}
+.tfb.on.f{background:var(--red);border-color:var(--red);color:#fff}
+
+/* Review states */
+.rv .opt,.rv .tfb{cursor:default}
+.rv .opt:hover{background:#fff;border-color:var(--line)}
+.opt.ok{border-color:var(--green)!important;background:var(--green-soft)!important}
+.opt.bad{border-color:var(--red)!important;background:var(--red-soft)!important}
+.mark{flex:none;font-weight:800;font-size:13px;border-radius:8px;padding:2px 8px;align-self:center}
+.mark.ok{background:var(--green);color:#fff}.mark.bad{background:var(--red);color:#fff}
+.tfrow.ok{border-color:#86efac;background:#f0fdf4}.tfrow.bad{border-color:#fca5a5;background:#fef2f2}
+.tfrow.na{border-color:#fcd34d;background:#fffbeb}
+.tfwrap{border-radius:14px}
+.tfex{font-size:14.5px;color:#334155;margin:6px 2px 0 34px}
+.res-tag{font-weight:800;font-size:14px;border-radius:999px;padding:3px 12px}
+.res-tag.ok{background:var(--green-soft);color:var(--green)}
+.res-tag.bad{background:var(--red-soft);color:var(--red)}
+.res-tag.mid{background:#fef3c7;color:#92400e}
+.expl{margin-top:16px;border-left:4px solid var(--blue2);background:#f8fafc;border-radius:0 12px 12px 0;padding:12px 16px;font-size:15.5px}
+.expl b{color:var(--blue)}
+.ans-line{font-weight:700;margin-bottom:4px}
+
+/* Bottom bar */
+.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.16);padding:10px 10px 10px 22px;display:flex;align-items:center;gap:18px}
+.bar .left{color:var(--muted);font-size:15px;white-space:nowrap}
+.btn-red{border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:18px;padding:13px 26px;letter-spacing:.4px;box-shadow:0 6px 14px rgba(220,38,38,.3)}
+.btn-red:hover{background:#b91c1c}
+.btn-sec{border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;padding:12px 20px}
+.btn-sec:hover{border-color:#93c5fd}
+.btn-blue{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;padding:12px 22px}
+
+/* Result */
+.result{max-width:980px;margin:0 auto 24px;padding:32px 36px}
+.rtop{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.score{width:150px;height:150px;border-radius:50%;flex:none;display:grid;place-items:center;text-align:center;color:#fff;background:conic-gradient(var(--c) calc(var(--p)*1%),#e2e8f0 0)}
+.score .in{width:122px;height:122px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink)}
+.score .num{font-size:40px;font-weight:800;line-height:1}
+.score .of{font-size:13px;color:var(--muted)}
+.rtext{flex:1;min-width:260px}
+.rank{display:inline-block;font-weight:800;font-size:15px;border-radius:999px;padding:4px 14px;margin-bottom:6px}
+.rtext h2{margin:0 0 6px;font-size:24px}
+.rtext p{margin:4px 0;color:#334155}
+.rmsg{margin-top:12px;font-size:20px;font-weight:700;line-height:1.45;padding:12px 18px;border-radius:12px;border-left:6px solid}
+.rank{font-size:17px!important;padding:5px 16px!important}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .k{color:var(--muted);font-size:13px}
+.stat .v{font-weight:800;font-size:20px}
+.areas{margin-top:18px}
+.arow{display:grid;grid-template-columns:minmax(150px,280px) 1fr 70px;gap:12px;align-items:center;margin:8px 0;font-size:14.5px}
+.abar{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.abar i{display:block;height:100%;border-radius:99px}
+.cmt{margin-top:20px;background:var(--blue-soft);border-radius:14px;padding:16px 20px;font-size:15.5px}
+.cmt h3{margin:0 0 8px;font-size:17px}
+.cmt ul{margin:6px 0 0;padding-left:20px}
+.ract{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 auto 18px;max-width:980px}
+.fbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
+.fbtn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:50;display:grid;place-items:center;padding:20px}
+.mbox{background:#fff;border-radius:20px;padding:26px 28px;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.mbox h3{margin:0 0 8px;font-size:20px}
+.mbox p{margin:0 0 18px;color:#334155}
+.mact{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+footer{text-align:center;color:var(--muted);font-size:13.5px;padding:10px 20px 30px}
+
+@media (max-width:720px){
+  .hd{padding:10px 12px;gap:10px}
+  .logo{width:42px;height:42px;font-size:18px;border-radius:11px}
+  .hd-title{font-size:16px}
+  .hd-sub{font-size:12.5px}
+  .hd-gv{font-size:12px}
+  .timer{font-size:19px;padding:6px 10px}
+  main{padding:16px 10px 120px}
+  .start{padding:24px 18px}
+  .start h1{font-size:25px}
+  .modes,.fields{grid-template-columns:1fr}
+  .q{padding:18px 16px}
+  .stem{font-size:16.5px}
+  .opt,.tfrow .tx{font-size:15.5px}
+  .tfrow{flex-wrap:wrap}
+  .tfbtns{width:100%;justify-content:flex-end}
+  .topic{margin-left:0;text-align:left;width:100%}
+  .bar{left:10px;right:10px;transform:none;justify-content:space-between}
+  .result{padding:22px 16px}
+  .stats{grid-template-columns:1fr 1fr}
+  .rmsg{font-size:17px}
+  .arow{grid-template-columns:1fr 70px}
+  .arow .abar{grid-column:1/3;grid-row:2}
+  .tfex{margin-left:0}
+}
+
+/* ===== Bổ sung cho Tin 10 ===== */
+.mode .md b{color:var(--ink)}
+.essay-box{margin-top:14px}
+.essay-ta{width:100%;min-height:150px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:16px;resize:vertical;outline:none;line-height:1.5}
+.essay-ta:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.essay-ta.code{font-family:Consolas,'Cascadia Mono','Courier New',monospace;font-size:15.5px;background:#0f172a;color:#e2e8f0;min-height:200px;tab-size:4}
+.essay-ta.code:focus{box-shadow:0 0 0 3px rgba(37,99,235,.35)}
+.essay-hint{color:var(--muted);font-size:14px;margin:8px 2px 0}
+.runbox{margin-top:12px;border:1.5px dashed #cbd5e1;border-radius:14px;padding:12px 14px;background:#f8fafc}
+.runrow{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.runrow .lbl2{font-weight:700;font-size:14px;margin-bottom:4px}
+.run-in{flex:1;min-width:180px;min-height:60px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-family:Consolas,'Courier New',monospace;font-size:14.5px;resize:vertical}
+.btn-run{border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;font-size:15px;padding:10px 18px;align-self:flex-end}
+.btn-run:disabled{background:#94a3b8;cursor:wait}
+.run-out{margin-top:10px;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px 12px;font-family:Consolas,'Courier New',monospace;font-size:14.5px;white-space:pre-wrap;word-break:break-word;min-height:24px}
+.run-out .err{color:#fca5a5}
+.run-status{font-size:13px;color:var(--muted);margin-top:6px}
+.pts{font-weight:800}
+.rubric{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rubric .rh{background:#f1f5f9;padding:8px 14px;font-weight:800;font-size:14.5px}
+.rubric .ri{display:flex;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:15px;align-items:flex-start}
+.rubric .ri .ic{flex:none;font-weight:800;width:20px}
+.rubric .ri.ok .ic{color:var(--green)}.rubric .ri.no .ic{color:var(--red)}
+.rubric .ri .rp{margin-left:auto;flex:none;font-weight:700;color:#334155;font-size:14px}
+.tcase pre{margin:6px 0 0;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:8px 10px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;max-height:160px;overflow:auto}
+.yours{margin-top:12px}
+.yours pre{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font-size:15px;margin:6px 0 0}
+.yours pre.code{background:#0f172a;color:#e2e8f0;border:0}
+.model pre{background:#ecfdf5;border:1px solid #a7f3d0;color:#064e3b;border-radius:10px;padding:10px 12px;white-space:pre-wrap;word-break:break-word;font-size:15px;margin:6px 0 0}
+.model pre.code{font-family:Consolas,'Courier New',monospace;font-size:14.5px}
+.auto-note{font-size:13.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 12px;margin-top:12px}
+.grading{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:60;display:grid;place-items:center}
+.grading .gbox{background:#fff;border-radius:20px;padding:26px 30px;text-align:center;max-width:380px}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid #dbeafe;border-top-color:var(--blue2);margin:0 auto 14px;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="logo">10</div>
+    <div class="hd-text">
+      <div class="hd-title" id="hdTitle">KIỂM TRA – TIN HỌC 10</div>
+      <div class="hd-sub">Ôn tập cuối kì I • Năm học 2026-2027</div>
+      <div class="hd-gv">GVBM Tin: Bùi Hải Đức - Trường THPT Lương Thế Vinh</div>
+    </div>
+    <div class="timer" id="timer">⏱ <span id="tm">05:00</span></div>
+  </div>
+</header>
+
+<main>
+  <section id="vStart">
+    <div class="card start">
+      <h1>Kiểm tra học sinh</h1>
+      <p class="lead">Chọn hình thức kiểm tra, nhập thông tin rồi bấm <b>LÀM BÀI</b>. Hệ thống lấy ngẫu nhiên câu hỏi từ đề cương ôn tập cuối kì I.</p>
+      <span class="lbl">Hình thức kiểm tra</span>
+      <div class="modes">
+        <button type="button" class="mode on" data-m="quick">
+          <span class="tick">✓</span>
+          <div class="mt">⚡ KIỂM TRA NHANH</div>
+          <div class="md">5 phút • 6 câu trắc nghiệm (6 điểm) + 4 câu Đúng/Sai (4 điểm)</div>
+        </button>
+        <button type="button" class="mode" data-m="full">
+          <span class="tick">✓</span>
+          <div class="mt">📝 KIỂM TRA 45 PHÚT</div>
+          <div class="md">45 phút • 12 câu trắc nghiệm (3 điểm) + 4 câu Đúng/Sai (4 điểm) + 2 câu tự luận (3 điểm)</div>
+        </button>
+      </div>
+      <div class="fields">
+        <div><label class="lbl" for="iName">Họ và tên học sinh</label><input class="inp" id="iName" placeholder="Ví dụ: Nguyễn Văn An" maxlength="60" autocomplete="off"></div>
+        <div><label class="lbl" for="iClass">Lớp</label><input class="inp" id="iClass" placeholder="Ví dụ: 10A1" maxlength="12" autocomplete="off"></div>
+      </div>
+      <div class="msg-err" id="startErr"></div>
+      <button class="btn-main" id="btnStart">▶ LÀM BÀI</button>
+      <div class="note" id="note"></div>
+    </div>
+    <details class="card hist">
+      <summary>Lịch sử kiểm tra trên máy này</summary>
+      <div id="histBody"></div>
+    </details>
+  </section>
+
+  <section id="vExam" class="hidden">
+    <div class="card info">
+      <div class="who">Học sinh: <span id="exName"></span> • Lớp: <span id="exClass"></span></div>
+      <div class="prog" id="exProg"></div>
+    </div>
+    <div id="result"></div>
+    <div class="filter hidden" id="filter">
+      <button class="fbtn on" data-f="all">Tất cả câu</button>
+      <button class="fbtn" data-f="wrong">Chỉ câu làm sai / chưa đủ điểm</button>
+    </div>
+    <div id="qList"></div>
+  </section>
+</main>
+
+<div class="bar hidden" id="bar">
+  <div class="left" id="barLeft"></div>
+  <button class="btn-red" id="btnSubmit">NỘP BÀI</button>
+</div>
+
+<div class="modal hidden" id="modal">
+  <div class="mbox"><h3 id="mTitle"></h3><p id="mText"></p><div class="mact" id="mAct"></div></div>
+</div>
+<div class="grading hidden" id="grading">
+  <div class="gbox"><div class="spin"></div><b>Đang chấm bài…</b><div class="run-status" id="gradingMsg">Máy đang chạy thử chương trình của em, vui lòng chờ trong giây lát.</div></div>
+</div>
+
+<footer>Câu hỏi lấy từ Đề cương ôn tập cuối kì I – Tin học 10 – Năm học 2026-2027 • Tổ Toán – Tin, Trường THPT Lương Thế Vinh</footer>
+
+<!-- Mã Python chạy trong Web Worker (Pyodide) để chấm câu tự luận lập trình -->
+<script type="text/plain" id="pyWorkerSrc">
+let py = null;
+const HARNESS = `
+import sys, io
+def __run_student(code, inputs):
+    it = iter(inputs)
+    def _inp(prompt=''):
+        try:
+            return next(it)
+        except StopIteration:
+            raise EOFError('Chương trình đòi nhập nhiều dữ liệu hơn bộ test')
+    out = io.StringIO()
+    g = {'__name__': '__main__', 'input': _inp}
+    old = sys.stdout
+    sys.stdout = out
+    err = None
+    try:
+        exec(compile(code, '<bai_lam>', 'exec'), g)
+    except BaseException as e:
+        err = type(e).__name__ + ': ' + str(e)
+    finally:
+        sys.stdout = old
+    return [out.getvalue()[:4000], err]
+`;
+self.onmessage = async (ev) => {
+  const m = ev.data;
+  if (m.type === 'init') {
+    try {
+      importScripts(m.base + 'pyodide.js');
+      py = await loadPyodide({ indexURL: m.base });
+      py.runPython(HARNESS);
+      self.postMessage({ type: 'ready' });
+    } catch (e) { self.postMessage({ type: 'fail', msg: String(e) }); }
+    return;
+  }
+  if (m.type === 'run') {
+    try {
+      const fn = py.globals.get('__run_student');
+      const r = fn(m.code, py.toPy(m.inputs));
+      const arr = r.toJs(); r.destroy(); fn.destroy();
+      self.postMessage({ type: 'result', id: m.id, out: arr[0], err: arr[1] });
+    } catch (e) { self.postMessage({ type: 'result', id: m.id, out: '', err: String(e) }); }
+  }
+};
+</script>
+
+<script>
+const DATA = {"areas":["An toàn trong không gian mạng","Ứng xử trên môi trường số, bản quyền","Python: phép toán, biểu thức","Biến, lệnh gán, kiểu dữ liệu","Lệnh vào/ra (input, print)","Biểu thức lôgic, lệnh if","Lệnh lặp for"],"groups":["Bài 9","Bài 11","Bài 16–20"],"qs":[{"id":"9.1","g":0,"a":0,"lv":"NB","s":[{"t":"Khi sử dụng Internet, người dùng có nguy cơ bị kẻ xấu đánh cắp thông tin cá nhân không?"}],"o":["Có, nếu không biết cách bảo vệ thông tin cá nhân.","Không, vì Internet luôn an toàn.","Không, nếu chỉ sử dụng mạng xã hội.","Không, vì thông tin cá nhân luôn được bảo mật."],"k":0,"e":"Thông tin cá nhân trên mạng (tài khoản, mật khẩu, số điện thoại...) luôn có thể bị kẻ xấu nhắm tới nếu người dùng chủ quan, không biết cách tự bảo vệ. Internet không bao giờ an toàn tuyệt đối, kể cả khi chỉ dùng mạng xã hội."},{"id":"9.2","g":0,"a":0,"lv":"TH","s":[{"t":"Biện pháp nào bảo vệ thông tin cá nhân không đúng khi truy cập mạng?"}],"o":["Không ghi chép thông tin cá nhân ở nơi người khác có thể đọc.","Giữ máy tính không nhiễm phần mềm gián điệp.","Cẩn trọng khi truy cập mạng qua wifi công cộng.","Đăng tải tất cả thông tin cá nhân lên mạng cho mọi người cùng biết."],"k":3,"e":"Đăng tải tất cả thông tin cá nhân công khai lên mạng là tự làm lộ thông tin, kẻ xấu có thể lợi dụng để lừa đảo, mạo danh. Ba phương án còn lại đều là biện pháp bảo vệ đúng."},{"id":"9.3","g":0,"a":0,"lv":"TH","s":[{"t":"Phát biểu nào sau đây là đúng về biện pháp bảo đảm an toàn khi sử dụng Internet?"}],"o":["Tải ứng dụng từ các trang web không rõ nguồn gốc để tiết kiệm chi phí.","Sử dụng phần mềm diệt virus và thường xuyên cập nhật để bảo vệ thiết bị.","Nhấp vào các liên kết trong email, tin nhắn khi chưa kiểm tra nguồn gửi.","Chia sẻ mật khẩu tài khoản cho bạn bè để thuận tiện khi sử dụng."],"k":1,"e":"Cài phần mềm diệt virus và cập nhật thường xuyên giúp phát hiện, ngăn chặn phần mềm độc hại. Tải ứng dụng không rõ nguồn gốc, bấm link chưa kiểm tra, chia sẻ mật khẩu đều làm tăng nguy cơ mất an toàn."},{"id":"9.4","g":0,"a":0,"lv":"NB","s":[{"t":"Bản chất của virus là gì?"}],"o":["Các phần mềm hoàn chỉnh.","Các đoạn mã độc.","Các đoạn mã độc gắn với một phần mềm.","Là sinh vật có thể thấy được."],"k":2,"e":"Virus máy tính là đoạn mã độc gắn (kí sinh) vào một chương trình hoặc tệp khác, lây lan khi chương trình đó được chạy. Nó không phải phần mềm hoàn chỉnh chạy độc lập (đó là sâu máy tính), cũng không phải sinh vật."},{"id":"9.5","g":0,"a":0,"lv":"TF4","s":[{"t":"Khi sử dụng mật khẩu để bảo vệ tài khoản trên không gian mạng, các phát biểu sau đây đúng hay sai?"}],"f":[["Mật khẩu nên kết hợp chữ hoa, chữ thường, chữ số và kí tự đặc biệt để tăng độ an toàn.",true,"Đúng: kết hợp nhiều loại kí tự làm mật khẩu khó đoán, khó bị dò."],["Chia sẻ mật khẩu với bạn bè thân thiết giúp tài khoản được bảo vệ tốt hơn.",false,"Sai: chia sẻ mật khẩu (kể cả với bạn thân) làm tăng nguy cơ lộ mật khẩu."],["Sử dụng cùng một mật khẩu cho nhiều tài khoản giúp hạn chế nguy cơ mất tài khoản.",false,"Sai: dùng chung một mật khẩu thì lộ một tài khoản sẽ mất luôn các tài khoản khác."],["Khi nghi ngờ mật khẩu bị lộ, người dùng nên thay đổi mật khẩu ngay.",true,"Đúng: đổi mật khẩu ngay để kẻ xấu không dùng được mật khẩu cũ."]]},{"id":"9.6","g":0,"a":0,"lv":"NB","s":[{"t":"Trojan (mã độc Trojan) thuộc loại nào sau đây?"}],"o":["Phần mềm tiện ích.","Phần mềm độc hại.","Phần mềm hệ thống.","Phần mềm ứng dụng thông thường."],"k":1,"e":"Trojan là phần mềm độc hại: giả dạng phần mềm có ích để lừa người dùng cài đặt, rồi thực hiện hành vi xấu (đánh cắp thông tin, mở cửa cho kẻ tấn công điều khiển máy từ xa)."},{"id":"9.7","g":0,"a":0,"lv":"NB","s":[{"t":"Phần mềm độc hại viết ra có tác dụng gì?"}],"o":["Dùng để hỗ trợ các ứng dụng.","Dùng với ý đồ xấu, gây ra tác động không mong muốn.","Cải thiện khả năng xử lí của máy tính.","Không có lựa chọn nào đúng."],"k":1,"e":"Phần mềm độc hại được viết ra với ý đồ xấu, gây tác động không mong muốn: phá hỏng dữ liệu, đánh cắp thông tin, chiếm quyền điều khiển máy...","fix":1},{"id":"9.8","g":0,"a":0,"lv":"NB","s":[{"t":"Phần mềm chống virus Windows Defender được tích hợp trên hệ điều hành nào?"}],"o":["MS-DOS.","Windows XP.","macOS.","Windows 10, 11."],"k":3,"e":"Windows Defender (nay là Microsoft Defender) được tích hợp sẵn trong hệ điều hành Windows 10, 11. MS-DOS không có; macOS là hệ điều hành của Apple."},{"id":"9.9","g":0,"a":0,"lv":"TH","s":[{"t":"Trojan (mã độc Trojan) thường được sử dụng để thực hiện hành vi nào sau đây?"}],"o":["Tự động lây lan và nhân bản trên nhiều máy tính.","Đánh cắp dữ liệu được truyền giữa các máy tính trên mạng.","Làm quá tải hệ thống mạng khiến dịch vụ không thể hoạt động.","Tạo điều kiện cho kẻ tấn công truy cập và điều khiển máy tính nạn nhân từ xa."],"k":3,"e":"Trojan thường mở 'cửa hậu' để kẻ tấn công truy cập và điều khiển máy tính nạn nhân từ xa. Tự nhân bản, lây lan là đặc điểm của sâu máy tính (worm); Trojan không tự nhân bản."},{"id":"9.10","g":0,"a":0,"lv":"TH","s":[{"t":"Dựa vào hiểu biết của bản thân, đâu không là phần mềm chống phần mềm độc hại?"}],"o":["Ubuntu.","BKAV.","Kaspersky.","Avast."],"k":0,"e":"Ubuntu là một hệ điều hành (họ Linux), không phải phần mềm diệt virus. BKAV, Kaspersky, Avast đều là phần mềm chống phần mềm độc hại."},{"id":"9.11","g":0,"a":0,"lv":"TF4","s":[{"t":"Khi tham gia các hoạt động trên không gian mạng, các phát biểu sau đây đúng hay sai?"}],"f":[["Phần mềm độc hại có thể lây lan qua Internet, thiết bị lưu trữ USB và các tệp tin không an toàn.",true,"Đúng: phần mềm độc hại lây qua Internet, USB, tệp tải về không an toàn."],["Email lừa đảo thường giả mạo tổ chức hoặc cá nhân đáng tin cậy để yêu cầu người dùng cung cấp thông tin cá nhân.",true,"Đúng: đó là hình thức lừa đảo giả mạo (phishing)."],["Cập nhật hệ điều hành và phần mềm thường xuyên giúp khắc phục các lỗ hổng bảo mật.",true,"Đúng: các bản cập nhật vá lỗ hổng bảo mật mà kẻ xấu có thể lợi dụng."],["Chỉ cần trang web có địa chỉ bắt đầu bằng https:// thì có thể hoàn toàn tin tưởng và cung cấp mọi thông tin cá nhân.",false,"Sai: https chỉ cho biết dữ liệu được mã hoá khi truyền; trang lừa đảo vẫn có thể dùng https."]]},{"id":"9.12","g":0,"a":0,"lv":"TF4","s":[{"t":"Khi bảo vệ thông tin cá nhân trên không gian mạng, các phát biểu sau đây đúng hay sai?"}],"f":[["Công khai số điện thoại và địa chỉ nhà trên mạng xã hội giúp bảo vệ thông tin cá nhân tốt hơn.",false,"Sai: công khai số điện thoại, địa chỉ nhà làm thông tin dễ bị lợi dụng."],["Chỉ nên chia sẻ thông tin cá nhân cần thiết với những cá nhân hoặc tổ chức đáng tin cậy.",true,"Đúng: chỉ chia sẻ khi cần thiết và với người, tổ chức đáng tin cậy."],["Thông tin đã đăng tải lên mạng xã hội có thể được người khác sao chép và lưu lại ngay cả khi người đăng đã xóa.",true,"Đúng: người khác có thể đã chụp, lưu lại trước khi bài bị xoá."],["Kiểm tra và điều chỉnh cài đặt quyền riêng tư giúp kiểm soát những người có thể xem thông tin cá nhân.",true,"Đúng: cài đặt quyền riêng tư giúp giới hạn người xem thông tin."]]},{"id":"9.13","g":0,"a":0,"lv":"NB","s":[{"t":"Phần mềm độc hại (malware) là gì?"}],"o":["Phần mềm bị lỗi trong quá trình cài đặt.","Phần mềm được viết ra với ý đồ xấu, gây hại cho máy tính hoặc người dùng.","Phần mềm hết hạn bản quyền.","Phần mềm chạy chậm do cấu hình máy yếu."],"k":1,"e":"Phần mềm độc hại (malware) là phần mềm được viết ra với ý đồ xấu, gây hại cho máy tính hoặc người dùng (virus, sâu, Trojan, phần mềm gián điệp...). Phần mềm bị lỗi hay hết hạn bản quyền không phải malware."},{"id":"9.14","g":0,"a":0,"lv":"NB","s":[{"t":"Loại phần mềm độc hại nào có khả năng tự nhân bản và lây lan qua mạng mà không cần gắn vào một chương trình khác?"}],"o":["Virus.","Sâu máy tính (worm).","Trojan.","Phần mềm quảng cáo."],"k":1,"e":"Sâu máy tính (worm) là chương trình hoàn chỉnh, tự nhân bản và tự lây lan qua mạng mà không cần gắn vào chương trình khác. Virus thì phải gắn vào chương trình/tệp khác; Trojan không tự nhân bản."},{"id":"9.15","g":0,"a":0,"lv":"NB","s":[{"t":"Đặc điểm nào sau đây là của virus máy tính?"}],"o":["Là đoạn mã độc gắn vào một chương trình khác và lây lan khi chương trình đó được thực hiện.","Là một phần mềm hoàn chỉnh, tự chạy độc lập và tự lây lan qua mạng.","Chỉ tồn tại trên điện thoại thông minh.","Không bao giờ làm hỏng dữ liệu."],"k":0,"e":"Virus là đoạn mã độc gắn vào chương trình khác và lây lan khi chương trình đó được chạy. Phần mềm hoàn chỉnh tự lây qua mạng là sâu máy tính; virus có thể làm hỏng dữ liệu và tồn tại trên nhiều loại thiết bị."},{"id":"9.16","g":0,"a":0,"lv":"NB","s":[{"t":"Trojan thường xâm nhập vào máy tính bằng cách nào?"}],"o":["Tự lây lan qua mạng mà không cần người dùng thao tác.","Giả dạng thành phần mềm có ích để người dùng tự cài đặt.","Gắn vào tệp văn bản và chỉ phá hỏng tệp đó.","Lây qua nguồn điện của máy tính."],"k":1,"e":"Trojan (lấy tên từ 'con ngựa thành Troia') giả dạng phần mềm có ích (trò chơi, tiện ích, phần mềm bẻ khoá...) để người dùng tự tải về và cài đặt."},{"id":"9.17","g":0,"a":0,"lv":"NB","s":[{"t":"Phần mềm gián điệp (spyware) có tác hại chủ yếu nào?"}],"o":["Làm tăng tốc độ máy tính.","Hiển thị quảng cáo có ích cho người dùng.","Bí mật thu thập thông tin của người dùng và gửi ra ngoài.","Tự động sao lưu dữ liệu của người dùng."],"k":2,"e":"Phần mềm gián điệp (spyware) bí mật theo dõi, thu thập thông tin của người dùng (mật khẩu, thói quen duyệt web...) và gửi ra ngoài mà người dùng không hay biết."},{"id":"9.18","g":0,"a":0,"lv":"NB","s":[{"t":"Hành vi dùng tin nhắn, bình luận trên mạng để đe dọa, chế giễu, làm nhục người khác được gọi là gì?"}],"o":["Lừa đảo trực tuyến.","Bắt nạt trên mạng.","Vi phạm bản quyền.","Tấn công từ chối dịch vụ."],"k":1,"e":"Dùng tin nhắn, bình luận để đe doạ, chế giễu, làm nhục người khác là bắt nạt trên mạng (cyberbullying)."},{"id":"9.19","g":0,"a":0,"lv":"NB","s":[{"t":"Lừa đảo qua thư điện tử hoặc tin nhắn giả mạo nhằm lấy cắp mật khẩu, thông tin tài khoản ngân hàng thường được gọi là gì?"}],"o":["Phishing (tấn công giả mạo).","Backup.","Firewall.","Update."],"k":0,"e":"Phishing (tấn công giả mạo) là dùng email, tin nhắn, trang web giả mạo tổ chức uy tín để lừa lấy mật khẩu, thông tin tài khoản. Backup là sao lưu, Firewall là tường lửa, Update là cập nhật."},{"id":"9.20","g":0,"a":0,"lv":"NB","s":[{"t":"Mật khẩu nào sau đây an toàn nhất?"}],"o":["123456","matkhau","20102008","Lv@2025#Tin10"],"k":3,"e":"Lv@2025#Tin10 dài, kết hợp chữ hoa, chữ thường, chữ số và kí tự đặc biệt nên khó đoán. 123456, matkhau, ngày sinh 20102008 là mật khẩu rất dễ bị dò ra."},{"id":"9.21","g":0,"a":0,"lv":"TH","s":[{"t":"Tại sao không nên dùng một mật khẩu cho tất cả các tài khoản?"}],"o":["Vì sẽ khó nhớ hơn.","Vì khi một tài khoản bị lộ mật khẩu, kẻ xấu có thể truy cập được các tài khoản khác.","Vì hệ thống không cho phép đặt mật khẩu trùng nhau.","Vì mật khẩu sẽ tự hết hạn."],"k":1,"e":"Nếu dùng một mật khẩu cho mọi tài khoản, chỉ cần một tài khoản bị lộ là kẻ xấu có thể đăng nhập được các tài khoản còn lại."},{"id":"9.22","g":0,"a":0,"lv":"NB","s":[{"t":"Xác thực hai yếu tố (xác thực hai lớp) giúp ích gì?"}],"o":["Giúp đăng nhập nhanh hơn.","Giúp không cần dùng mật khẩu nữa.","Tăng mức bảo mật vì ngoài mật khẩu còn cần thêm một yếu tố khác (ví dụ mã OTP).","Giúp tài khoản không bao giờ bị khóa."],"k":2,"e":"Xác thực hai yếu tố yêu cầu thêm một yếu tố ngoài mật khẩu (mã OTP, ứng dụng xác thực...). Kẻ xấu biết mật khẩu vẫn chưa đăng nhập được, nên mức bảo mật cao hơn."},{"id":"9.23","g":0,"a":0,"lv":"TH","s":[{"t":"Khi nhận được một thư điện tử lạ có kèm tệp đính kèm và lời mời \"nhận quà miễn phí\", em nên làm gì?"}],"o":["Mở ngay tệp đính kèm để xem quà.","Chuyển tiếp thư cho bạn bè cùng nhận quà.","Không mở tệp, không bấm vào liên kết; xóa thư hoặc báo cáo thư rác.","Trả lời thư và cung cấp thông tin cá nhân để nhận quà."],"k":2,"e":"Thư lạ hứa tặng quà kèm tệp đính kèm thường là lừa đảo hoặc chứa mã độc. Không mở tệp, không bấm link, xoá thư hoặc báo cáo thư rác là cách an toàn."},{"id":"9.24","g":0,"a":0,"lv":"NB","s":[{"t":"Biện pháp nào sau đây giúp phòng tránh phần mềm độc hại?"}],"o":["Tắt phần mềm diệt virus để máy chạy nhanh hơn.","Cài đặt phần mềm diệt virus và thường xuyên cập nhật.","Tải phần mềm bẻ khóa (crack) trên các trang không rõ nguồn gốc.","Mở mọi tệp được gửi qua mạng xã hội."],"k":1,"e":"Cài phần mềm diệt virus và cập nhật thường xuyên giúp phòng tránh phần mềm độc hại. Tắt phần mềm diệt virus, dùng phần mềm crack, mở mọi tệp lạ đều tạo điều kiện cho mã độc xâm nhập."},{"id":"9.25","g":0,"a":0,"lv":"TH","s":[{"t":"Vì sao cần cập nhật hệ điều hành và phần mềm thường xuyên?"}],"o":["Để thay đổi giao diện cho đẹp hơn.","Để vá các lỗ hổng bảo mật mà kẻ xấu có thể lợi dụng.","Để giải phóng dung lượng ổ cứng.","Để không cần dùng phần mềm diệt virus."],"k":1,"e":"Bản cập nhật vá các lỗ hổng bảo mật đã bị phát hiện; nếu không cập nhật, kẻ xấu có thể lợi dụng các lỗ hổng đó để tấn công."},{"id":"9.26","g":0,"a":0,"lv":"TH","s":[{"t":"Khi sử dụng máy tính công cộng (ở quán Internet, thư viện), việc nào sau đây cần làm sau khi dùng xong?"}],"o":["Lưu mật khẩu trên trình duyệt để lần sau đăng nhập nhanh.","Đăng xuất khỏi tất cả các tài khoản đã đăng nhập.","Để nguyên trình duyệt cho người sau dùng tiếp.","Ghi mật khẩu ra giấy dán cạnh màn hình."],"k":1,"e":"Trên máy công cộng phải đăng xuất mọi tài khoản sau khi dùng, nếu không người dùng sau có thể truy cập vào tài khoản của mình. Lưu mật khẩu hay ghi mật khẩu ra giấy đều rất nguy hiểm."},{"id":"9.27","g":0,"a":0,"lv":"TH","s":[{"t":"Trang web có địa chỉ bắt đầu bằng \"https://\" cho biết điều gì?"}],"o":["Trang web chắc chắn không có lừa đảo.","Dữ liệu trao đổi giữa trình duyệt và máy chủ được mã hóa.","Trang web là của cơ quan nhà nước.","Trang web không cần kết nối Internet."],"k":1,"e":"https cho biết dữ liệu trao đổi giữa trình duyệt và máy chủ được mã hoá. Nó không bảo đảm trang web không lừa đảo và không cho biết đó là trang của cơ quan nhà nước."},{"id":"9.28","g":0,"a":0,"lv":"TH","s":[{"t":"Bạn Nam bị một tài khoản lạ liên tục nhắn tin đe dọa trên mạng xã hội. Cách xử lí phù hợp nhất là:"}],"o":["Nhắn tin đe dọa lại để người đó sợ.","Im lặng chịu đựng, không cho ai biết.","Không đáp trả, lưu lại bằng chứng, chặn tài khoản và báo cho người lớn tin cậy hoặc cơ quan chức năng.","Đăng thông tin cá nhân của người đó lên mạng."],"k":2,"e":"Không đáp trả để tránh làm sự việc căng thẳng hơn; lưu bằng chứng, chặn tài khoản và báo người lớn tin cậy hoặc cơ quan chức năng để được hỗ trợ, xử lí."},{"id":"9.29","g":0,"a":0,"lv":"TH","s":[{"t":"Thông tin nào sau đây KHÔNG nên công khai trên mạng xã hội?"}],"o":["Sở thích đọc sách.","Môn thể thao yêu thích.","Số căn cước công dân và mật khẩu tài khoản.","Tên bộ phim đã xem."],"k":2,"e":"Số căn cước công dân và mật khẩu là thông tin nhạy cảm, có thể bị dùng để mạo danh, chiếm tài khoản. Sở thích, môn thể thao, phim đã xem không gây nguy hiểm."},{"id":"9.30","g":0,"a":0,"lv":"NB","s":[{"t":"Tường lửa (firewall) có chức năng chính là gì?"}],"o":["Tăng tốc độ kết nối Internet.","Kiểm soát, ngăn chặn các truy cập trái phép giữa máy tính (mạng nội bộ) và mạng bên ngoài.","Diệt tất cả các loại virus trong máy.","Sao lưu dữ liệu tự động."],"k":1,"e":"Tường lửa kiểm soát luồng dữ liệu ra vào, ngăn chặn các truy cập trái phép giữa máy tính (mạng nội bộ) và mạng bên ngoài. Tường lửa không diệt virus, không tăng tốc mạng."},{"id":"9.31","g":0,"a":0,"lv":"TH","s":[{"t":"Dấu hiệu nào sau đây có thể cho thấy máy tính đã bị nhiễm phần mềm độc hại?"}],"o":["Máy tính khởi động bình thường, chạy ổn định.","Máy chạy chậm bất thường, xuất hiện nhiều cửa sổ quảng cáo lạ, tệp tin bị mất hoặc đổi tên.","Màn hình hiển thị đúng màu sắc.","Bàn phím gõ đúng kí tự."],"k":1,"e":"Máy chạy chậm bất thường, hiện nhiều quảng cáo lạ, tệp bị mất hoặc đổi tên là những dấu hiệu thường gặp khi máy nhiễm phần mềm độc hại."},{"id":"9.32","g":0,"a":0,"lv":"TH","s":[{"t":"Việc sao lưu dữ liệu định kì giúp ích gì khi máy tính bị phần mềm tống tiền (ransomware) mã hóa dữ liệu?"}],"o":["Giúp phần mềm tống tiền chạy nhanh hơn.","Có thể khôi phục dữ liệu từ bản sao lưu mà không phải trả tiền chuộc.","Giúp máy tính không bao giờ bị nhiễm virus.","Không có tác dụng gì."],"k":1,"e":"Ransomware mã hoá dữ liệu rồi đòi tiền chuộc. Nếu có bản sao lưu, ta khôi phục được dữ liệu mà không phải trả tiền chuộc."},{"id":"9.33","g":0,"a":0,"lv":"TH","s":[{"t":"Hành động nào sau đây giúp hạn chế rủi ro khi dùng mạng Wi-Fi công cộng?"}],"o":["Đăng nhập tài khoản ngân hàng để chuyển tiền.","Chia sẻ thư mục trên máy cho mọi người truy cập.","Hạn chế đăng nhập tài khoản quan trọng, chỉ truy cập trang web có https.","Tắt phần mềm bảo vệ máy tính."],"k":2,"e":"Wi-Fi công cộng dễ bị nghe lén, nên hạn chế đăng nhập tài khoản quan trọng và chỉ truy cập trang có https. Chuyển tiền, chia sẻ thư mục, tắt phần mềm bảo vệ đều làm tăng rủi ro."},{"id":"9.34","g":0,"a":0,"lv":"NB","s":[{"t":"Nguy cơ nào sau đây KHÔNG phải là nguy cơ trên không gian mạng?"}],"o":["Bị lộ thông tin cá nhân.","Bị lừa đảo trực tuyến.","Bị nhiễm phần mềm độc hại.","Bị hỏng ổ cứng do để máy nơi ẩm ướt."],"k":3,"e":"Hỏng ổ cứng do để máy nơi ẩm ướt là sự cố phần cứng do môi trường, không phải nguy cơ từ không gian mạng. Lộ thông tin, lừa đảo, nhiễm mã độc đều là nguy cơ trên mạng."},{"id":"9.35","g":0,"a":0,"lv":"TH","s":[{"t":"Một bạn nhận được tin nhắn: \"Bạn đã trúng thưởng điện thoại, hãy chuyển 500 nghìn đồng phí vận chuyển để nhận quà\". Đây là dấu hiệu của:"}],"o":["Chương trình khuyến mãi chính thức.","Lừa đảo trực tuyến.","Thông báo của nhà trường.","Tin nhắn hệ thống bình thường."],"k":1,"e":"Báo trúng thưởng rồi đòi chuyển tiền trước là thủ đoạn lừa đảo trực tuyến điển hình; chương trình khuyến mãi thật không yêu cầu như vậy."},{"id":"9.36","g":0,"a":0,"lv":"VDT","s":[{"t":"Khi phát hiện tài khoản mạng xã hội của mình bị người khác đăng nhập trái phép, việc cần làm đầu tiên là:"}],"o":["Đổi mật khẩu ngay và bật xác thực hai yếu tố.","Xóa tất cả bạn bè.","Tạo một tài khoản mới và bỏ mặc tài khoản cũ.","Không làm gì vì không có hại."],"k":0,"e":"Việc đầu tiên là đổi mật khẩu ngay để kẻ xấu không đăng nhập được nữa, đồng thời bật xác thực hai yếu tố để tăng bảo mật."},{"id":"9.37","g":0,"a":0,"lv":"TF4","s":[{"t":"Cho các phát biểu sau về phần mềm độc hại. Hãy xác định mỗi phát biểu là đúng hay sai."}],"f":[["Virus máy tính thường cần gắn vào một chương trình hoặc tệp khác để lây lan.",true,"Đúng: virus cần 'kí sinh' vào chương trình hoặc tệp khác để lây lan."],["Trojan có khả năng tự nhân bản và lây lan độc lập giống như sâu máy tính.",false,"Sai: Trojan không tự nhân bản; tự nhân bản và lây lan độc lập là đặc điểm của sâu máy tính."],["Phần mềm gián điệp có thể thu thập thông tin cá nhân và đánh cắp mật khẩu mà người dùng không hay biết.",true,"Đúng: phần mềm gián điệp bí mật thu thập thông tin, mật khẩu."],["Chỉ máy tính không kết nối Internet mới có thể bị nhiễm phần mềm độc hại.",false,"Sai: máy không nối mạng vẫn nhiễm được qua USB, đĩa, tệp chép vào; máy nối mạng càng dễ bị nhiễm."]]},{"id":"9.38","g":0,"a":0,"lv":"TF4","s":[{"t":"Về cách đặt và quản lí mật khẩu, các phát biểu sau đúng hay sai?"}],"f":[["Mật khẩu nên có độ dài từ 8 kí tự trở lên.",true,"Đúng: mật khẩu càng dài càng khó dò; nên có từ 8 kí tự trở lên."],["Dùng ngày sinh của mình làm mật khẩu là an toàn vì dễ nhớ.",false,"Sai: ngày sinh dễ đoán, kẻ xấu thường thử đầu tiên."],["Không nên cho người khác biết mật khẩu, kể cả bạn thân.",true,"Đúng: mật khẩu phải giữ bí mật với mọi người."],["Lưu mật khẩu trên máy tính công cộng giúp tài khoản an toàn hơn.",false,"Sai: lưu mật khẩu trên máy công cộng giúp người khác dễ dàng vào tài khoản của mình."]]},{"id":"9.39","g":0,"a":0,"lv":"TF4","s":[{"t":"Về các nguy cơ trên không gian mạng, các phát biểu sau đúng hay sai?"}],"f":[["Người dùng có thể bị lộ thông tin cá nhân khi tham gia mạng xã hội.",true,"Đúng: tham gia mạng xã hội có nguy cơ lộ thông tin cá nhân."],["Tin giả có thể lan truyền rất nhanh trên mạng xã hội.",true,"Đúng: tin giả được chia sẻ rất nhanh, khó kiểm soát."],["Trẻ em không thể bị bắt nạt trên mạng.",false,"Sai: trẻ em là đối tượng dễ bị bắt nạt trên mạng."],["Mọi trang web đều đáng tin cậy.",false,"Sai: có rất nhiều trang web giả mạo, lừa đảo, chứa mã độc."]]},{"id":"9.40","g":0,"a":0,"lv":"TF4","s":[{"t":"Bạn Hoa nhận được tin nhắn từ \"ngân hàng\" yêu cầu bấm vào đường link để xác thực tài khoản và nhập mã OTP. Các phát biểu sau đúng hay sai?"}],"f":[["Hoa nên bấm vào link và nhập mã OTP để tài khoản không bị khóa.",false,"Sai: ngân hàng không yêu cầu bấm link lạ và nhập mã OTP qua tin nhắn."],["Đây có thể là tin nhắn lừa đảo (phishing).",true,"Đúng: đây là dấu hiệu điển hình của tin nhắn lừa đảo giả mạo (phishing)."],["Hoa nên liên hệ trực tiếp với ngân hàng qua số điện thoại chính thức để kiểm tra.",true,"Đúng: liên hệ qua kênh chính thức để kiểm tra là cách an toàn."],["Mã OTP có thể cung cấp cho bất kì ai tự xưng là nhân viên ngân hàng.",false,"Sai: mã OTP tuyệt đối không cung cấp cho bất kì ai, kể cả người tự xưng nhân viên ngân hàng."]]},{"id":"9.41","g":0,"a":0,"lv":"TF4","s":[{"t":"Về các biện pháp bảo vệ máy tính, các phát biểu sau đúng hay sai?"}],"f":[["Nên quét virus cho USB trước khi mở các tệp bên trong.",true,"Đúng: USB là đường lây lan phổ biến của mã độc."],["Có thể tắt phần mềm diệt virus vĩnh viễn để máy chạy nhanh hơn.",false,"Sai: tắt phần mềm diệt virus làm máy mất lớp bảo vệ."],["Tường lửa giúp ngăn chặn một số truy cập trái phép từ bên ngoài.",true,"Đúng: tường lửa giúp chặn một số truy cập trái phép."],["Cài phần mềm từ bất kì trang web nào cũng an toàn nếu phần mềm đó miễn phí.",false,"Sai: phần mềm miễn phí từ nguồn không rõ ràng có thể chứa mã độc; chỉ nên tải từ nguồn chính thức."]]},{"id":"11.1","g":1,"a":1,"lv":"NB","s":[{"t":"Đạo đức là gì?"}],"o":["Hệ thống các quy tắc, chuẩn mực xã hội mà con người phải tự giác thực hiện phù hợp với lợi ích cộng đồng, xã hội.","Hệ thống các quy tắc, chuẩn mực xã hội mà con người không bắt buộc phải thực hiện phù hợp với lợi ích cộng đồng, xã hội.","Hệ thống các quy tắc, chuẩn mực xã hội.","Không có ý nào đúng."],"k":0,"e":"Đạo đức là hệ thống các quy tắc, chuẩn mực xã hội mà con người tự giác thực hiện cho phù hợp với lợi ích của cộng đồng, xã hội. Điểm then chốt là 'tự giác thực hiện'.","fix":1},{"id":"11.2","g":1,"a":1,"lv":"TH","s":[{"t":"Hành vi nào xấu khi giao tiếp trên mạng?"}],"o":["Đưa thông tin sai lệch lên mạng.","Gửi thư rác, tin rác.","Vi phạm bản quyền khi sử dụng dữ liệu.","Cả 3 ý còn lại đều đúng."],"k":3,"e":"Đưa thông tin sai lệch, gửi thư rác/tin rác, vi phạm bản quyền đều là hành vi xấu khi giao tiếp trên mạng, nên chọn 'Cả 3 ý còn lại đều đúng'.","fix":1},{"id":"11.3","g":1,"a":1,"lv":"TH","s":[{"t":"Chỉ mua quyền sử dụng thì người mua có thể làm gì đối với sản phẩm?"}],"o":["Chỉ sử dụng.","Kinh doanh.","Bán.","Không thể tác động gì."],"k":0,"e":"Mua quyền sử dụng chỉ cho phép sử dụng sản phẩm trong phạm vi giấy phép; người mua không được kinh doanh hay bán lại sản phẩm."},{"id":"11.4","g":1,"a":1,"lv":"TH","s":[{"t":"Hành vi tự ý thu thập, sử dụng hoặc công khai thông tin cá nhân của người khác trái quy định pháp luật được xác định là hành vi gì?"}],"o":["Vi phạm đạo đức.","Vi phạm pháp luật.","Vi phạm văn hóa ứng xử.","Không vi phạm."],"k":1,"e":"Thu thập, sử dụng, công khai thông tin cá nhân của người khác trái quy định là vi phạm pháp luật (xâm phạm quyền riêng tư, bí mật đời tư), có thể bị xử phạt."},{"id":"11.5","g":1,"a":1,"lv":"TH","s":[{"t":"Vấn đề tiêu cực có thể nảy sinh khi tham gia hoạt động nào trên mạng?"}],"o":["Tranh luận trên facebook.","Gửi thư điện tử.","Đăng bài viết, ảnh không đúng về cá nhân khác.","Cả 3 ý còn lại đều đúng."],"k":3,"e":"Tranh luận, gửi thư, đăng bài đều có thể nảy sinh vấn đề tiêu cực nếu ứng xử thiếu văn hoá hoặc đăng nội dung sai về người khác, nên chọn 'Cả 3 ý còn lại đều đúng'.","fix":1},{"id":"11.6","g":1,"a":1,"lv":"NB","s":[{"t":"Luật An ninh mạng được Quốc hội Việt Nam ban hành vào năm nào?"}],"o":["1998.","2008.","2018.","2017."],"k":2,"e":"Luật An ninh mạng được Quốc hội thông qua ngày 12/6/2018 và có hiệu lực từ 01/01/2019."},{"id":"11.7","g":1,"a":1,"lv":"TH","s":[{"t":"Hành vi nào sau đây không vi phạm pháp luật về chia sẻ thông tin trên mạng?"}],"o":["Chia sẻ bài viết từ báo Lao Động lên trang Facebook cá nhân và ghi rõ nguồn trích dẫn.","Chia sẻ, phát tán văn hóa phẩm có nội dung đồi trụy bị pháp luật cấm.","Đăng tải thông tin sai sự thật, xúc phạm danh dự, nhân phẩm của người khác lên Zalo.","Phát tán video có nội dung độc hại, vi phạm quy định pháp luật lên mạng."],"k":0,"e":"Chia sẻ bài báo chính thống và ghi rõ nguồn là hợp pháp. Phát tán văn hoá phẩm đồi truỵ, đăng tin sai sự thật xúc phạm người khác, phát tán video độc hại đều vi phạm pháp luật."},{"id":"11.8","g":1,"a":1,"lv":"NB","s":[{"t":"Quyền tác giả là gì?"}],"o":["Quyền của tổ chức, cá nhân đối với tác phẩm mình sáng tạo ra hoặc sở hữu.","Quyền của tổ chức, cá nhân đối với tác phẩm mình không sáng tạo ra hoặc không sở hữu.","Quyền của tất cả mọi người đối với tác phẩm mình sáng tạo ra hoặc sở hữu.","Không có quyền tác giả."],"k":0,"e":"Quyền tác giả là quyền của tổ chức, cá nhân đối với tác phẩm do mình sáng tạo ra hoặc sở hữu."},{"id":"11.9","g":1,"a":1,"lv":"NB","s":[{"t":"Ở Việt Nam, quyền tác giả đối với tác phẩm được quy định trong luật nào (ban hành năm 2005, sửa đổi, bổ sung các năm 2009, 2019, 2022)?"}],"o":["Luật tác giả.","Luật sở hữu.","Luật sở hữu trí tuệ.","Luật trí tuệ."],"k":2,"e":"Quyền tác giả được quy định trong Luật Sở hữu trí tuệ (ban hành năm 2005, sửa đổi, bổ sung các năm 2009, 2019, 2022)."},{"id":"11.10","g":1,"a":1,"lv":"NB","s":[{"t":"Theo Luật Sở hữu trí tuệ, quyền tác giả bao gồm quyền nhân thân và quyền:"}],"o":["Sở hữu.","Trí tuệ.","Tài sản.","Giá trị."],"k":2,"e":"Theo Luật Sở hữu trí tuệ, quyền tác giả gồm quyền nhân thân (đặt tên, đứng tên, bảo vệ sự toàn vẹn tác phẩm...) và quyền tài sản (sao chép, phân phối, cho thuê... để thu lợi)."},{"id":"11.11","g":1,"a":1,"lv":"TH","s":[{"t":"Trong tin học, mua bản quyền ... mua quyền sử dụng. Chọn từ còn thiếu trong câu trên?"}],"o":["Giống.","Khác.","Phân biệt.","Là cách."],"k":1,"e":"Mua bản quyền (nhận chuyển nhượng quyền tác giả) KHÁC mua quyền sử dụng: mua quyền sử dụng chỉ được dùng sản phẩm theo giấy phép, không có các quyền tài sản như sao chép, bán lại."},{"id":"11.12","g":1,"a":1,"lv":"TH","s":[{"t":"Khi đưa tin lên mạng xã hội, đáp ứng các yêu cầu về an ninh mạng. Yêu cầu nào trái với quy định an ninh mạng:"}],"o":["Chính xác.","Tính riêng tư.","Thích thì đăng thông tin của người khác.","Phù hợp với văn hoá."],"k":2,"e":"Tuỳ tiện đăng thông tin của người khác ('thích thì đăng') vi phạm quyền riêng tư, trái quy định an ninh mạng. Chính xác, tôn trọng riêng tư, phù hợp văn hoá là các yêu cầu cần đáp ứng."},{"id":"11.13","g":1,"a":1,"lv":"TF4","s":[{"t":"Liên quan đến việc chia sẻ thông tin và bản quyền trên môi trường số, hãy cho biết các phát biểu sau đây là đúng hay sai."}],"f":[["Việc chia sẻ lại tin sai sự thật trên mạng xã hội không phải là hành vi vi phạm nếu người chia sẻ không tự bịa đặt tin đó.",false,"Sai: chia sẻ lại tin sai sự thật cũng là hành vi vi phạm, có thể bị xử phạt."],["Chúng ta có quyền đưa lên mạng xã hội tất cả các tin miễn là không phải là tin giả.",false,"Sai: tin thật nhưng là bí mật đời tư, bí mật nhà nước, nội dung có bản quyền... vẫn không được tuỳ tiện đăng."],["Đăng nhận xét có tính xúc phạm đến người khác trên mạng xã hội có thể là hành vi vi phạm đạo đức hoặc pháp luật tùy mức độ.",true,"Đúng: tuỳ mức độ, xúc phạm người khác có thể vi phạm đạo đức hoặc vi phạm pháp luật."],["Quyền tác giả và bản quyền là các nội dung pháp lí cần được tôn trọng trên môi trường số.",true,"Đúng: quyền tác giả, bản quyền được pháp luật bảo hộ, phải được tôn trọng."]]},{"id":"11.14","g":1,"a":1,"lv":"TF4","s":[{"t":"Khi sử dụng và chia sẻ tài nguyên trên môi trường số, các phát biểu sau đây đúng hay sai?"}],"f":[["Nội dung được đăng tải công khai trên Internet thì mọi người đều có quyền tự do sao chép và chia sẻ mà không cần quan tâm đến bản quyền.",false,"Sai: nội dung công khai trên mạng vẫn được bảo hộ bản quyền."],["Tự ý sao chép và phân phối phần mềm có bản quyền khi chưa được chủ sở hữu cho phép là hành vi xâm phạm quyền tác giả.",true,"Đúng: sao chép, phân phối phần mềm khi chưa được phép là xâm phạm quyền tác giả."],["Ghi rõ tên tác giả và nguồn tài liệu khi sử dụng thông tin, hình ảnh của người khác là cách thể hiện sự tôn trọng bản quyền.",true,"Đúng: ghi tên tác giả, nguồn là tôn trọng bản quyền."],["Sử dụng tác phẩm có bản quyền cho mục đích học tập, phi thương mại thì luôn được phép mà không cần tuân thủ quy định về quyền tác giả.",false,"Sai: dùng cho học tập vẫn phải tuân thủ các điều kiện của pháp luật (chỉ trích dẫn hợp lí, ghi nguồn...), không phải 'luôn được phép'."]]},{"id":"11.15","g":1,"a":1,"lv":"TF4","s":[{"t":"Trong môi trường số, hãy xác định các phát biểu sau đây là đúng hay sai về đạo đức và pháp luật."}],"f":[["Dư luận xã hội không có vai trò trong việc điều chỉnh hành vi đạo đức.",false,"Sai: dư luận xã hội là yếu tố quan trọng điều chỉnh hành vi đạo đức."],["Đạo đức là hệ thống các quy tắc, chuẩn mực xã hội mà con người tự giác thực hiện nhằm phù hợp với lợi ích của cộng đồng.",true,"Đúng: đó là khái niệm đạo đức."],["Pháp luật quy định các quy tắc xử sự chung và các biện pháp xử lý đối với hành vi vi phạm.",true,"Đúng: pháp luật có quy tắc xử sự chung và biện pháp xử lí vi phạm."],["Mọi hành vi không phù hợp với chuẩn mực đạo đức đều bị coi là vi phạm pháp luật.",false,"Sai: nhiều hành vi trái đạo đức chỉ bị dư luận lên án, chưa đến mức vi phạm pháp luật."]]},{"id":"11.16","g":1,"a":1,"lv":"TF4","s":[{"t":"Khi tham gia vào môi trường số, các phát biểu sau đây đúng hay sai về trách nhiệm và việc tuân thủ pháp luật?"}],"f":[["Tìm hiểu và tuân thủ các điều khoản sử dụng của nền tảng trực tuyến trước khi tham gia là hành động có trách nhiệm.",true,"Đúng: tuân thủ điều khoản sử dụng là hành động có trách nhiệm."],["Báo cáo các nội dung vi phạm pháp luật, vi phạm bản quyền hoặc gây hại trên mạng là việc làm cần thiết.",true,"Đúng: báo cáo nội dung vi phạm giúp môi trường mạng lành mạnh."],["Có thể tự ý đăng tải thông tin cá nhân của người khác lên mạng xã hội nếu thông tin đó không có nội dung bí mật.",false,"Sai: đăng thông tin cá nhân của người khác khi chưa được đồng ý là xâm phạm quyền riêng tư."],["Có thể sao chép, chỉnh sửa và đăng tải tác phẩm của người khác mà không cần xin phép, miễn là không sử dụng để kiếm tiền.",false,"Sai: dù không kiếm tiền vẫn phải xin phép tác giả; tự ý sao chép, chỉnh sửa, đăng tải là vi phạm bản quyền."]]},{"id":"11.18","g":1,"a":1,"lv":"NB","s":[{"t":"Pháp luật khác đạo đức ở điểm cơ bản nào?"}],"o":["Pháp luật chỉ là lời khuyên, không bắt buộc.","Pháp luật do Nhà nước ban hành và bảo đảm thực hiện bằng biện pháp cưỡng chế.","Pháp luật chỉ được dư luận xã hội điều chỉnh.","Pháp luật không áp dụng trên môi trường số."],"k":1,"e":"Pháp luật do Nhà nước ban hành và bảo đảm thực hiện bằng biện pháp cưỡng chế (xử phạt). Đạo đức dựa vào sự tự giác, lương tâm và dư luận xã hội."},{"id":"11.19","g":1,"a":1,"lv":"NB","s":[{"t":"Việc tuân thủ các chuẩn mực đạo đức chủ yếu được điều chỉnh bởi yếu tố nào?"}],"o":["Cơ quan công an.","Tòa án.","Lương tâm của mỗi người và dư luận xã hội.","Các phần mềm trên máy tính."],"k":2,"e":"Đạo đức được điều chỉnh chủ yếu bởi lương tâm của mỗi người và dư luận xã hội. Công an, toà án là cơ quan bảo đảm thực hiện pháp luật."},{"id":"11.20","g":1,"a":1,"lv":"NB","s":[{"t":"Luật An ninh mạng của Việt Nam có hiệu lực thi hành từ ngày nào?"}],"o":["01/01/2018.","01/01/2019.","12/6/2018.","01/7/2020."],"k":1,"e":"Luật An ninh mạng có hiệu lực thi hành từ ngày 01/01/2019 (được thông qua ngày 12/6/2018)."},{"id":"11.21","g":1,"a":1,"lv":"NB","s":[{"t":"Theo Luật Sở hữu trí tuệ, quyền tác giả phát sinh khi nào?"}],"o":["Khi tác phẩm được đăng kí tại cơ quan nhà nước.","Khi tác phẩm được bán ra thị trường.","Kể từ khi tác phẩm được sáng tạo và được thể hiện dưới một hình thức vật chất nhất định.","Khi tác phẩm được đăng lên mạng xã hội."],"k":2,"e":"Quyền tác giả phát sinh kể từ khi tác phẩm được sáng tạo và thể hiện dưới một hình thức vật chất nhất định, không phụ thuộc vào việc đã đăng kí hay công bố chưa."},{"id":"11.22","g":1,"a":1,"lv":"NB","s":[{"t":"Quyền nào sau đây thuộc quyền nhân thân của tác giả?"}],"o":["Đứng tên thật hoặc bút danh trên tác phẩm.","Cho thuê bản sao tác phẩm để thu tiền.","Bán bản quyền tác phẩm cho công ty khác.","Phân phối bản sao tác phẩm."],"k":0,"e":"Đứng tên thật hoặc bút danh trên tác phẩm là quyền nhân thân. Cho thuê, bán, phân phối bản sao là quyền tài sản."},{"id":"11.23","g":1,"a":1,"lv":"NB","s":[{"t":"Quyền nào sau đây thuộc quyền tài sản của tác giả (chủ sở hữu quyền tác giả)?"}],"o":["Đặt tên cho tác phẩm.","Đứng tên trên tác phẩm.","Sao chép, phân phối tác phẩm để thu lợi.","Bảo vệ sự toàn vẹn của tác phẩm."],"k":2,"e":"Sao chép, phân phối tác phẩm để thu lợi là quyền tài sản. Đặt tên, đứng tên, bảo vệ sự toàn vẹn của tác phẩm là quyền nhân thân."},{"id":"11.24","g":1,"a":1,"lv":"NB","s":[{"t":"Phần mềm máy tính có được bảo hộ quyền tác giả theo Luật Sở hữu trí tuệ Việt Nam không?"}],"o":["Có, chương trình máy tính là đối tượng được bảo hộ quyền tác giả.","Không, chỉ sách và bài hát mới được bảo hộ.","Chỉ phần mềm của nước ngoài mới được bảo hộ.","Chỉ được bảo hộ khi phần mềm miễn phí."],"k":0,"e":"Chương trình máy tính là đối tượng được bảo hộ quyền tác giả theo Luật Sở hữu trí tuệ, dù là phần mềm trong nước hay nước ngoài, miễn phí hay có phí."},{"id":"11.25","g":1,"a":1,"lv":"VDT","s":[{"t":"Bạn An dùng phần mềm bẻ khóa (crack) để sử dụng phần mềm có bản quyền mà không trả phí. Hành vi này là:"}],"o":["Hợp pháp vì chỉ dùng cho cá nhân.","Vi phạm bản quyền, vi phạm pháp luật.","Không vi phạm vì phần mềm có sẵn trên mạng.","Chỉ vi phạm đạo đức, không vi phạm pháp luật."],"k":1,"e":"Dùng phần mềm crack là sử dụng trái phép phần mềm có bản quyền: vi phạm bản quyền, vi phạm pháp luật (không phải chỉ vi phạm đạo đức), dù chỉ dùng cá nhân."},{"id":"11.26","g":1,"a":1,"lv":"TH","s":[{"t":"Khi sử dụng hình ảnh của người khác cho bài thuyết trình ở lớp, cách làm nào thể hiện sự tôn trọng bản quyền?"}],"o":["Cắt bỏ logo, tên tác giả trên ảnh rồi sử dụng.","Sử dụng ảnh được phép dùng và ghi rõ nguồn, tác giả.","Nhận đó là ảnh do mình chụp.","Chỉnh sửa ảnh rồi bán lại."],"k":1,"e":"Chỉ dùng ảnh được phép sử dụng và ghi rõ nguồn, tác giả. Xoá logo, nhận là của mình hay chỉnh sửa rồi bán đều xâm phạm quyền tác giả."},{"id":"11.27","g":1,"a":1,"lv":"NB","s":[{"t":"Phần mềm nguồn mở là phần mềm:"}],"o":["Chỉ được dùng thử trong 30 ngày.","Được công bố mã nguồn, người dùng được quyền sử dụng, nghiên cứu, sửa đổi và phân phối theo giấy phép.","Không có tác giả.","Bắt buộc phải trả phí khi sử dụng."],"k":1,"e":"Phần mềm nguồn mở công bố mã nguồn; người dùng được sử dụng, nghiên cứu, sửa đổi và phân phối theo giấy phép. Nó vẫn có tác giả và thường không bắt buộc trả phí."},{"id":"11.28","g":1,"a":1,"lv":"NB","s":[{"t":"Hành vi nào sau đây là hành vi vi phạm đạo đức (văn hóa ứng xử) khi giao tiếp trên mạng?"}],"o":["Chào hỏi lịch sự khi nhắn tin.","Kiểm tra thông tin trước khi chia sẻ.","Dùng từ ngữ thô tục, chê bai, miệt thị người khác trong bình luận.","Tôn trọng ý kiến khác biệt."],"k":2,"e":"Dùng từ ngữ thô tục, chê bai, miệt thị người khác là vi phạm đạo đức, văn hoá ứng xử. Ba hành vi còn lại là ứng xử văn minh."},{"id":"11.29","g":1,"a":1,"lv":"TH","s":[{"t":"Bạn Minh tự ý đăng ảnh và địa chỉ nhà của bạn cùng lớp lên mạng xã hội kèm lời chế giễu. Hành vi này:"}],"o":["Không vi phạm vì đó là bạn cùng lớp.","Chỉ là trò đùa vui, không ảnh hưởng gì.","Vi phạm quyền riêng tư của người khác, có thể bị xử lí theo quy định của pháp luật.","Được phép nếu ảnh do Minh chụp."],"k":2,"e":"Tự ý đăng ảnh, địa chỉ nhà của người khác kèm lời chế giễu là xâm phạm quyền riêng tư, danh dự, có thể bị xử lí theo pháp luật, dù là bạn cùng lớp hay ảnh do mình chụp."},{"id":"11.30","g":1,"a":1,"lv":"TH","s":[{"t":"Khi thấy một bài viết có nội dung giật gân chưa rõ nguồn gốc, em nên:"}],"o":["Chia sẻ ngay để mọi người cùng biết.","Kiểm tra lại thông tin qua các nguồn chính thống trước khi chia sẻ.","Bình luận gay gắt để phản đối.","Sửa nội dung cho hấp dẫn hơn rồi chia sẻ."],"k":1,"e":"Với thông tin giật gân chưa rõ nguồn, cần kiểm tra qua nguồn chính thống trước khi chia sẻ để không tiếp tay cho tin giả."},{"id":"11.31","g":1,"a":1,"lv":"NB","s":[{"t":"Hành vi nào sau đây bị nghiêm cấm theo Luật An ninh mạng?"}],"o":["Sử dụng mạng xã hội để học tập.","Đăng tải, phát tán thông tin sai sự thật gây hoang mang trong nhân dân.","Mua sắm trực tuyến.","Gửi thư điện tử cho thầy cô."],"k":1,"e":"Đăng tải, phát tán thông tin sai sự thật gây hoang mang trong nhân dân là hành vi bị nghiêm cấm theo Luật An ninh mạng."},{"id":"11.32","g":1,"a":1,"lv":"TH","s":[{"t":"Một học sinh sao chép nguyên văn nội dung bài viết của người khác trên Internet để đưa vào bài tập của mình nhưng không ghi nguồn và nhận đó là sản phẩm do mình tự viết. Hành vi này được gọi là:"}],"o":["Tham khảo tài liệu.","Đạo văn.","Sáng tạo tác phẩm phái sinh.","Chia sẻ thông tin hợp pháp."],"k":1,"e":"Sao chép nguyên văn bài của người khác, không ghi nguồn và nhận là của mình là đạo văn – vi phạm quyền tác giả và đạo đức học tập."},{"id":"11.33","g":1,"a":1,"lv":"TH","s":[{"t":"Điểm khác nhau cơ bản giữa việc nhận chuyển nhượng quyền sở hữu quyền tác giả đối với phần mềm và mua giấy phép sử dụng phần mềm là gì?"}],"o":["Nhận chuyển nhượng quyền sở hữu quyền tác giả cho phép chủ sở hữu thực hiện các quyền tài sản đối với phần mềm theo quy định pháp luật; mua giấy phép sử dụng chỉ cho phép sử dụng phần mềm trong phạm vi được cấp phép.","Hai hình thức này hoàn toàn giống nhau.","Mua giấy phép sử dụng phần mềm đồng nghĩa với việc được quyền bán lại phần mềm.","Nhận chuyển nhượng quyền sở hữu quyền tác giả chỉ cho phép sử dụng phần mềm trên một máy tính."],"k":0,"e":"Nhận chuyển nhượng quyền sở hữu quyền tác giả thì có các quyền tài sản đối với phần mềm (sao chép, phân phối...); mua giấy phép chỉ được sử dụng trong phạm vi giấy phép, không được bán lại."},{"id":"11.34","g":1,"a":1,"lv":"TH","s":[{"t":"Trường hợp nào sau đây là hành vi tôn trọng bản quyền?"}],"o":["Tải phim lậu về xem rồi chia sẻ cho bạn bè.","Photo toàn bộ sách để bán.","Mua giấy phép sử dụng phần mềm trước khi cài đặt cho máy tính của công ty.","Đăng lại bài hát của ca sĩ lên kênh cá nhân để kiếm tiền."],"k":2,"e":"Mua giấy phép trước khi cài phần mềm là tôn trọng bản quyền. Tải phim lậu, photo sách để bán, đăng lại bài hát để kiếm tiền đều vi phạm bản quyền."},{"id":"11.35","g":1,"a":1,"lv":"NB","s":[{"t":"Thông tin nào dưới đây được phép chia sẻ lên mạng xã hội?"}],"o":["Tài liệu mật của Nhà nước.","Thông tin cá nhân của người khác khi chưa được đồng ý.","Bài báo từ trang báo chính thống kèm đường dẫn nguồn.","Hình ảnh bạo lực, đồi trụy."],"k":2,"e":"Chia sẻ bài báo chính thống kèm đường dẫn nguồn là được phép. Tài liệu mật, thông tin cá nhân người khác khi chưa đồng ý, nội dung bạo lực, đồi truỵ đều bị cấm."},{"id":"11.36","g":1,"a":1,"lv":"TH","s":[{"t":"Một học sinh đăng bài bịa đặt, xúc phạm danh dự thầy giáo trên mạng xã hội. Hành vi này:"}],"o":["Chỉ vi phạm đạo đức.","Vừa vi phạm đạo đức vừa có thể vi phạm pháp luật.","Không vi phạm vì đây là quyền tự do ngôn luận.","Chỉ bị nhắc nhở, không có hậu quả."],"k":1,"e":"Bịa đặt, xúc phạm danh dự người khác vừa trái đạo đức vừa có thể vi phạm pháp luật (bị xử phạt). Tự do ngôn luận phải trong khuôn khổ pháp luật."},{"id":"11.37","g":1,"a":1,"lv":"NB","s":[{"t":"Trên môi trường số, \"tác phẩm phái sinh\" là:"}],"o":["Bản sao nguyên vẹn của tác phẩm gốc.","Tác phẩm được tạo ra dựa trên tác phẩm đã có (dịch, phóng tác, cải biên, chuyển thể...).","Tác phẩm không có tác giả.","Tác phẩm hết thời hạn bảo hộ."],"k":1,"e":"Tác phẩm phái sinh được tạo ra dựa trên tác phẩm đã có: dịch, phóng tác, cải biên, chuyển thể..."},{"id":"11.38","g":1,"a":1,"lv":"TH","s":[{"t":"Muốn làm một video dựa trên truyện ngắn của một nhà văn để đăng lên kênh có thu tiền quảng cáo, em cần:"}],"o":["Không cần làm gì vì truyện đã được xuất bản.","Xin phép tác giả hoặc chủ sở hữu quyền tác giả trước khi thực hiện.","Chỉ cần ghi tên tác giả ở cuối video.","Đổi tên nhân vật là được."],"k":1,"e":"Chuyển thể truyện thành video (tác phẩm phái sinh), lại dùng để kiếm tiền, phải xin phép tác giả hoặc chủ sở hữu quyền tác giả. Chỉ ghi tên tác giả hay đổi tên nhân vật là chưa đủ."},{"id":"11.39","g":1,"a":1,"lv":"NB","s":[{"t":"Bắt nạt trên mạng (cyberbullying) có thể gây ra hậu quả gì?"}],"o":["Giúp nạn nhân tự tin hơn.","Gây tổn thương tâm lí, ảnh hưởng đến sức khỏe tinh thần và học tập của nạn nhân.","Không gây hậu quả gì vì chỉ diễn ra trên mạng.","Giúp tăng tình đoàn kết trong lớp."],"k":1,"e":"Bắt nạt trên mạng gây tổn thương tâm lí, ảnh hưởng sức khoẻ tinh thần và việc học tập của nạn nhân, thậm chí rất nghiêm trọng."},{"id":"11.40","g":1,"a":1,"lv":"TH","s":[{"t":"Chọn phát biểu đúng về văn hóa ứng xử trên mạng."}],"o":["Trên mạng có thể nói bất cứ điều gì vì không ai biết mình là ai.","Cần ứng xử văn minh, tôn trọng người khác như khi giao tiếp trực tiếp.","Được phép dùng tài khoản giả để bình luận tiêu cực.","Chỉ cần tôn trọng người quen, không cần tôn trọng người lạ."],"k":1,"e":"Cần ứng xử văn minh, tôn trọng mọi người trên mạng như khi giao tiếp trực tiếp. Ẩn danh không có nghĩa là được nói bất cứ điều gì."},{"id":"11.41","g":1,"a":1,"lv":"NB","s":[{"t":"Hành vi nào sau đây vi phạm pháp luật về bản quyền?"}],"o":["Trích dẫn một đoạn ngắn có ghi nguồn để minh họa trong bài học.","Sao chép phần mềm có bản quyền rồi bán lại.","Sử dụng phần mềm nguồn mở theo đúng giấy phép.","Đọc sách điện tử đã mua hợp pháp."],"k":1,"e":"Sao chép phần mềm có bản quyền rồi bán lại là vi phạm pháp luật về bản quyền. Trích dẫn ngắn có ghi nguồn, dùng phần mềm nguồn mở đúng giấy phép, đọc sách đã mua hợp pháp là đúng luật."},{"id":"11.42","g":1,"a":1,"lv":"TH","s":[{"t":"Theo em, vì sao cần tôn trọng bản quyền?"}],"o":["Vì để sản phẩm có giá cao hơn.","Vì bảo vệ quyền lợi chính đáng của tác giả, khuyến khích sáng tạo và tuân thủ pháp luật.","Vì tác giả yêu cầu.","Vì sản phẩm có bản quyền thì chạy nhanh hơn."],"k":1,"e":"Tôn trọng bản quyền là bảo vệ quyền lợi chính đáng của tác giả, khuyến khích sáng tạo và tuân thủ pháp luật."},{"id":"11.43","g":1,"a":1,"lv":"TF4","s":[{"t":"Về đạo đức và pháp luật trên môi trường số, các phát biểu sau đúng hay sai?"}],"f":[["Tung tin đồn thất thiệt về người khác trên mạng có thể bị xử phạt theo quy định của pháp luật.",true,"Đúng: tung tin thất thiệt có thể bị xử phạt hành chính hoặc truy cứu trách nhiệm."],["Trên mạng xã hội, mọi người được tự do đăng tải mọi nội dung mà không phải chịu trách nhiệm.",false,"Sai: người đăng phải chịu trách nhiệm về nội dung mình đăng."],["Sử dụng ngôn từ lịch sự, tôn trọng người khác là biểu hiện của văn hóa ứng xử trên mạng.",true,"Đúng: lời lẽ lịch sự, tôn trọng là văn hoá ứng xử trên mạng."],["Chia sẻ bài viết của người khác thì không bao giờ phải chịu trách nhiệm về nội dung.",false,"Sai: chia sẻ nội dung sai trái cũng phải chịu trách nhiệm."]]},{"id":"11.44","g":1,"a":1,"lv":"TF4","s":[{"t":"Về quyền tác giả, các phát biểu sau đúng hay sai?"}],"f":[["Quyền tác giả bao gồm quyền nhân thân và quyền tài sản.",true,"Đúng: quyền tác giả gồm quyền nhân thân và quyền tài sản."],["Tác phẩm chỉ được bảo hộ khi đã đăng kí tại cơ quan nhà nước có thẩm quyền.",false,"Sai: tác phẩm được bảo hộ ngay khi được sáng tạo và thể hiện ra hình thức vật chất, không cần đăng kí."],["Chương trình máy tính là một loại tác phẩm được bảo hộ quyền tác giả.",true,"Đúng: chương trình máy tính được bảo hộ quyền tác giả."],["Người mua một cuốn sách có quyền in sao cuốn sách đó để bán.",false,"Sai: mua sách chỉ có quyền sử dụng bản sách đó, không được in sao để bán."]]},{"id":"11.45","g":1,"a":1,"lv":"TF4","s":[{"t":"Bạn Lan muốn dùng một bản nhạc trên mạng làm nhạc nền cho video giới thiệu trường. Các phát biểu sau đúng hay sai?"}],"f":[["Lan nên chọn nhạc có giấy phép cho phép sử dụng hoặc xin phép tác giả.",true,"Đúng: dùng nhạc có giấy phép phù hợp hoặc xin phép tác giả."],["Lan có thể dùng bất kì bản nhạc nào vì video không bán.",false,"Sai: không bán video vẫn phải tôn trọng bản quyền âm nhạc."],["Khi được phép sử dụng, Lan nên ghi rõ tên tác giả, nguồn của bản nhạc.",true,"Đúng: ghi tên tác giả, nguồn là tôn trọng quyền nhân thân của tác giả."],["Chỉ cần cắt ngắn bản nhạc thì không vi phạm bản quyền trong mọi trường hợp.",false,"Sai: cắt ngắn bản nhạc không làm mất bản quyền."]]},{"id":"11.46","g":1,"a":1,"lv":"TF4","s":[{"t":"Về các loại phần mềm theo hình thức bản quyền, các phát biểu sau đúng hay sai?"}],"f":[["Phần mềm thương mại thường phải trả phí để được cấp phép sử dụng.",true,"Đúng: phần mềm thương mại phải mua giấy phép."],["Phần mềm nguồn mở cho phép người dùng xem và sửa đổi mã nguồn theo giấy phép.",true,"Đúng: nguồn mở cho phép xem, sửa đổi mã nguồn theo giấy phép."],["Phần mềm miễn phí (freeware) luôn cho phép người dùng sửa đổi mã nguồn.",false,"Sai: phần mềm miễn phí chỉ miễn phí sử dụng, thường không cung cấp mã nguồn để sửa."],["Phần mềm đã cài sẵn trên máy tính thì không có bản quyền.",false,"Sai: phần mềm cài sẵn vẫn có bản quyền (thường đã được mua kèm máy)."]]},{"id":"11.47","g":1,"a":1,"lv":"TF4","s":[{"t":"Bạn Hùng nhận được một tin nhắn chứa thông tin sai sự thật về dịch bệnh và được người gửi nhờ chia sẻ. Các phát biểu sau đây đúng hay sai?"}],"f":[["Hùng nên chia sẻ ngay thông tin để mọi người biết và phòng tránh.",false,"Sai: chia sẻ tin sai sự thật gây hoang mang và có thể bị xử phạt."],["Hùng nên kiểm tra tính xác thực của thông tin trên các trang thông tin chính thống của cơ quan nhà nước.",true,"Đúng: cần kiểm tra trên trang chính thống của cơ quan nhà nước."],["Người có hành vi cung cấp, chia sẻ thông tin sai sự thật trên mạng xã hội có thể bị xử phạt hành chính theo quy định pháp luật.",true,"Đúng: cung cấp, chia sẻ thông tin sai sự thật có thể bị xử phạt hành chính."],["Nếu không phải là người tạo ra tin giả thì việc chia sẻ tin đó không bị coi là hành vi vi phạm.",false,"Sai: người chia sẻ tin giả cũng vi phạm, dù không phải người tạo ra tin."]]},{"id":"11.48","g":1,"a":1,"lv":"TF4","s":[{"t":"Về ứng xử trên môi trường số, các phát biểu sau đúng hay sai?"}],"f":[["Cần tôn trọng quyền riêng tư của người khác, không đăng ảnh người khác khi chưa được phép.",true,"Đúng: phải tôn trọng quyền riêng tư, không đăng ảnh người khác khi chưa được phép."],["Khi bị bắt nạt trên mạng nên lưu lại bằng chứng và báo cho người lớn tin cậy.",true,"Đúng: lưu bằng chứng và nhờ người lớn tin cậy hỗ trợ."],["Dùng tài khoản ẩn danh để công kích người khác là không vi phạm vì không ai biết.",false,"Sai: tài khoản ẩn danh vẫn có thể bị truy vết; công kích người khác vẫn là vi phạm."],["Văn hóa ứng xử trên mạng không cần giống với ngoài đời thực.",false,"Sai: văn hoá ứng xử trên mạng cũng phải văn minh như ngoài đời."]]},{"id":"P.1","g":2,"a":2,"lv":"TF4","s":[{"t":"Khi tìm hiểu về ngôn ngữ lập trình bậc cao, các phát biểu sau đây đúng hay sai?"}],"f":[["Ngôn ngữ lập trình bậc cao có các câu lệnh gần gũi với ngôn ngữ tự nhiên hơn ngôn ngữ máy.",true,"Đúng: câu lệnh của ngôn ngữ bậc cao gần với ngôn ngữ tự nhiên (tiếng Anh) hơn mã máy."],["Python là một ngôn ngữ lập trình bậc cao được sử dụng phổ biến hiện nay.",true,"Đúng: Python là ngôn ngữ bậc cao rất phổ biến."],["Ngôn ngữ lập trình bậc cao sử dụng trực tiếp mã nhị phân để con người viết chương trình.",false,"Sai: viết trực tiếp bằng mã nhị phân là ngôn ngữ máy, không phải ngôn ngữ bậc cao."],["Chương trình viết bằng ngôn ngữ lập trình bậc cao cần được dịch sang ngôn ngữ máy để máy tính thực hiện.",true,"Đúng: chương trình bậc cao phải được dịch (thông dịch/biên dịch) sang ngôn ngữ máy."]]},{"id":"P.2","g":2,"a":2,"lv":"NB","s":[{"t":"Phần mở rộng nào sau đây là phần mở rộng của tệp Python?"}],"o":["python.","pl.","py.","p."],"k":2,"e":"Tệp chương trình Python có phần mở rộng .py, ví dụ baitap.py."},{"id":"P.3","g":2,"a":2,"lv":"NB","s":[{"t":"Thứ tự ưu tiên thực hiện các phép toán số học trong Python (không xét dấu ngoặc) là gì?"}],"o":["**, /, +, -, *, //, %.","** → *, /, //, % → +, -.","Từ trái sang phải.","/, *, //, %, +, -, **."],"k":1,"e":"Thứ tự ưu tiên: ** (luỹ thừa) cao nhất → *, /, //, % → +, - thấp nhất. Các phép cùng mức thực hiện từ trái sang phải."},{"id":"P.4","g":2,"a":2,"lv":"TH","s":[{"t":"Giá trị của biểu thức Python: 6 - 6 / 2 + 4 * 5 - 6 / 2 cho kết quả là bao nhiêu?"}],"o":["17.","20.0","18.","19."],"k":1,"e":"Tính * và / trước: 6/2 = 3.0, 4*5 = 20, 6/2 = 3.0. Sau đó: 6 - 3.0 + 20 - 3.0 = 20.0. Kết quả là số thực vì phép / luôn cho kiểu float."},{"id":"P.5","g":2,"a":2,"lv":"TH","s":[{"t":"Câu lệnh sau bị lỗi ở đâu?"},{"c":">>> 3 + * 5"}],"o":["3.","Hai phép toán + và * đứng liền nhau.","*.","Không có lỗi."],"k":1,"e":"Hai phép toán + và * đứng liền nhau, giữa chúng thiếu toán hạng nên Python báo lỗi cú pháp (SyntaxError)."},{"id":"P.6","g":2,"a":2,"lv":"TF4","s":[{"t":"Phân biệt chế độ gõ lệnh trực tiếp và chế độ soạn thảo chương trình trong Python. Các phát biểu sau đúng hay sai?"}],"f":[["Trong chế độ gõ lệnh trực tiếp, mỗi câu lệnh được thực thi ngay sau khi nhấn Enter.",true,"Đúng: ở chế độ gõ lệnh trực tiếp (dấu nhắc >>>), lệnh chạy ngay khi nhấn Enter."],["Chế độ soạn thảo chương trình cho phép viết và lưu các lệnh vào tệp chương trình để thực thi nhiều lần.",true,"Đúng: chế độ soạn thảo cho phép lưu chương trình vào tệp .py và chạy lại nhiều lần."],["Chế độ gõ lệnh trực tiếp phù hợp để tạo ra các chương trình lớn, phức tạp.",false,"Sai: chương trình lớn cần viết ở chế độ soạn thảo; gõ trực tiếp chỉ hợp để thử nhanh."],["Trong chế độ soạn thảo chương trình, các lệnh được tự động lưu vào tệp mà không cần người dùng thực hiện thao tác lưu.",false,"Sai: người dùng phải tự lưu tệp (File → Save hoặc Ctrl+S)."]]},{"id":"P.7","g":2,"a":2,"lv":"TH","s":[{"t":"Output của lệnh sau là:"},{"c":"print(1+ 2 + 3+ 4)"}],"o":["10.","15.","1 + 2 + 3 + 4.","1 + 2 + 3."],"k":0,"e":"print(1+ 2 + 3+ 4) tính biểu thức rồi in kết quả 10; khoảng trắng giữa các toán hạng không ảnh hưởng."},{"id":"P.8","g":2,"a":2,"lv":"NB","s":[{"t":"Chọn phát biểu hợp lý nhất khi nói về môi trường lập trình Python?"}],"o":["Chế độ soạn thảo có dấu nhắc.","Ngoài chế độ gõ lệnh trực tiếp và soạn thảo còn có các chế độ khác.","Chế độ gõ lệnh trực tiếp thích hợp cho việc tính toán và kiểm tra nhanh các lệnh.","Chế độ gõ lệnh trực tiếp có con trỏ soạn thảo."],"k":2,"e":"Chế độ gõ lệnh trực tiếp chạy ngay từng lệnh nên thích hợp để tính toán, thử nhanh. Dấu nhắc >>> là của chế độ gõ trực tiếp chứ không phải chế độ soạn thảo; Python có hai chế độ làm việc."},{"id":"P.9","g":2,"a":3,"lv":"NB","s":[{"t":"Trong ngôn ngữ Python, tên nào sau đây là từ khoá?"}],"o":["program, sqr.","uses, var.","include, const.","if, else."],"k":3,"e":"if, else là từ khoá của Python. program, uses, var, const, include... không phải từ khoá của Python (là của Pascal, C)."},{"id":"P.10","g":2,"a":3,"lv":"NB","s":[{"t":"Đâu là quy tắc đúng khi đặt tên biến cho Python?"}],"o":["Tên biến có thể bắt đầu bằng dấu gạch dưới \"_\"","Có thể sử dụng keyword làm tên biến","Tên biến có thể bắt đầu bằng một chữ số","Tên biến có thể có các kí hiệu @, #, %, &,..."],"k":0,"e":"Tên biến được bắt đầu bằng chữ cái hoặc dấu gạch dưới _. Không được bắt đầu bằng chữ số, không dùng từ khoá, không chứa kí tự đặc biệt như @, #, %, &."},{"id":"P.11","g":2,"a":3,"lv":"NB","s":[{"t":"Từ khoá của một ngôn ngữ lập trình là:"}],"o":["là những từ dành riêng.","cho một mục đích sử dụng nhất định.","có thể đặt tên cho biến.","là những từ dành riêng cho một mục đích sử dụng nhất định."],"k":3,"e":"Từ khoá là những từ dành riêng cho một mục đích sử dụng nhất định (như if, for, while), không được dùng để đặt tên biến."},{"id":"P.12","g":2,"a":3,"lv":"TH","s":[{"t":"Trong ngôn ngữ Python, tên nào sau đây đặt sai theo quy tắc?"}],"o":["11tinhoc.","tinhoc11.","tin_hoc.","_11."],"k":0,"e":"11tinhoc bắt đầu bằng chữ số nên sai quy tắc. tinhoc11, tin_hoc, _11 đều hợp lệ."},{"id":"P.13","g":2,"a":3,"lv":"TH","s":[{"t":"Trong Python, câu lệnh nào sau đây gán giá trị số nguyên 10 cho biến b?"}],"o":["b = 10.","B = 10.","b = = 10","b = '10'"],"k":0,"e":"b = 10 gán số nguyên 10 cho biến b. B = 10 là biến khác (Python phân biệt hoa thường); '= =' sai cú pháp; '10' trong nháy là xâu kí tự."},{"id":"P.14","g":2,"a":3,"lv":"TH","s":[{"t":"Trường hợp nào sau đây không phải lệnh gán trong python?"}],"o":["cd = 50.","a = a * 2.","a = 10.","a + b = 100."],"k":3,"e":"Vế trái của lệnh gán phải là tên biến; a + b là biểu thức nên 'a + b = 100' không phải lệnh gán (báo lỗi)."},{"id":"P.15","g":2,"a":3,"lv":"TH","s":[{"t":"Tên biến nào sau đây là đúng trong Python?"}],"o":["--tich.","tong@.","1_dem.","ab_c1."],"k":3,"e":"ab_c1 chỉ gồm chữ cái, chữ số, dấu gạch dưới và bắt đầu bằng chữ cái nên hợp lệ. --tich, tong@ có kí tự không hợp lệ; 1_dem bắt đầu bằng chữ số."},{"id":"P.16","g":2,"a":2,"lv":"TH","s":[{"t":"Kết quả khi thực hiện câu lệnh sau:"},{"c":">>>10 - 5 ** 2 + 8//3 +2"}],"o":["-11.","11.","7.","Câu lệnh bị lỗi."],"k":0,"e":"Tính ** trước: 5 ** 2 = 25; rồi // : 8 // 3 = 2. Biểu thức thành 10 - 25 + 2 + 2 = -11."},{"id":"P.17","g":2,"a":3,"lv":"TH","s":[{"t":"Tìm lỗi sai trong khai báo biến nguyên Max sau đây?"},{"c":"Max = 2021:"}],"o":["Dư dấu (=)","Tên biến trùng với từ khoá","Dư dấu (:)","Câu lệnh đúng"],"k":2,"e":"Lệnh gán không có dấu hai chấm ở cuối. Dấu ':' chỉ dùng sau if, else, for... nên 'Max = 2021:' bị lỗi do dư dấu ':'. Max không phải từ khoá."},{"id":"P.18","g":2,"a":3,"lv":"NB","s":[{"t":"Để gán giá trị cho một biến ta thực hiện như thế nào?"}],"o":["<giá trị> := A.","A = <giá trị>.","<giá trị> = A.","A := <giá trị>."],"k":1,"e":"Lệnh gán: <tên biến> = <giá trị>, ví dụ A = 5. Python không dùng ':=' cho lệnh gán thông thường, và giá trị không đứng ở vế trái."},{"id":"P.19","g":2,"a":3,"lv":"TH","s":[{"t":"Để tính diện tích hình tròn bán kính R, với pi = 3.14; biểu thức nào sau đây trong Python là đúng?"}],"o":["S:=R*R*pi.","S=R*R*pi.","S:=2(R)*pi.","S:=R2*pi."],"k":1,"e":"S = R*R*pi là đúng. ':=' không dùng cho lệnh gán thông thường; 2(R) thiếu dấu *; R2 là một tên biến khác chứ không phải R bình phương."},{"id":"P.20","g":2,"a":2,"lv":"NB","s":[{"t":"Để viết 3 mũ 4 trong Python chọn"}],"o":["3**4.","3//4.","3*3+3*3.","3%4."],"k":0,"e":"Luỹ thừa trong Python dùng **: 3**4 = 81. 3//4 là chia lấy nguyên, 3%4 là chia lấy dư."},{"id":"P.21","g":2,"a":3,"lv":"TH","s":[{"t":"Trong ngôn ngữ lập trình Python, phát biểu nào sau đây là sai?"}],"o":["Tên biến có thể chứa chữ cái, chữ số và dấu gạch dưới, nhưng không được bắt đầu bằng chữ số.","Tên biến phân biệt chữ hoa và chữ thường.","Hằng xâu có thể được đặt trong cặp dấu nháy đơn hoặc nháy kép, ví dụ: \"python\" hoặc 'python'.","Tên biến không phân biệt chữ hoa và chữ thường."],"k":3,"e":"Python PHÂN BIỆT chữ hoa và chữ thường (tong và Tong là hai biến khác nhau), nên phát biểu 'không phân biệt' là sai."},{"id":"P.22","g":2,"a":3,"lv":"TH","s":[{"t":"Trong NNLT Python, phát biểu nào sau đây là sai?"}],"o":["Câu lệnh trong Python không có kí hiệu kết thúc câu lệnh, mỗi câu lệnh viết trên một dòng, nếu câu lệnh dài, dùng dấu gạch chéo ngược (\\) để ngắt.","Các biến không cần khai báo, gán cho biến giá trị kiểu nào thì biến sẽ có kiểu đó","Kiểu dữ liệu của biến có thể thay đổi","Để bắt đầu và kết thúc chương trình Python ta sử dụng Begin...End."],"k":3,"e":"Python không dùng Begin...End (đó là của Pascal); khối lệnh được xác định bằng thụt lề. Các phát biểu còn lại đều đúng."},{"id":"P.23","g":2,"a":2,"lv":"NB","s":[{"t":"Trong NNLT Python, phép toán chia lấy phần nguyên là:"}],"o":["div","mod","//","%"],"k":2,"e":"// là phép chia lấy phần nguyên, ví dụ 17 // 5 = 3. div, mod là của Pascal."},{"id":"P.24","g":2,"a":2,"lv":"NB","s":[{"t":"Trong NNLT Python, phép toán chia lấy phần dư là:"}],"o":["div","mod","//","%"],"k":3,"e":"% là phép chia lấy phần dư, ví dụ 17 % 5 = 2."},{"id":"P.25","g":2,"a":2,"lv":"TH","s":[{"t":"Trong NNLT Python, biểu thức 1+x³ được viết là:"}],"o":["1+x**3","1+x^3","1+x*3","1+x^^3"],"k":0,"e":"x³ viết là x**3, nên 1+x³ là 1+x**3. Python không dùng ^ cho luỹ thừa; x*3 là x nhân 3."},{"id":"P.26","g":2,"a":5,"lv":"NB","s":[{"t":"Trong NNLT Python, so sánh bằng và khác được viết như thế nào ?"}],"o":["== (bằng), != (khác)","= (bằng), != (khác)","== (bằng), <>(khác)","= (bằng), <>(khác)"],"k":0,"e":"So sánh bằng dùng ==, khác dùng !=. Dấu = là lệnh gán; <> không dùng trong Python 3."},{"id":"P.27","g":2,"a":3,"lv":"TH","s":[{"t":"Trong NNLT Python, những tên biến nào sau đây là hợp lệ?"}],"o":["Delta, x1, tinh tong","KETQUA, Tong2so, chuvi","2x , Chu_vi , DT2","x1, x*x, tong2so"],"k":1,"e":"KETQUA, Tong2so, chuvi đều hợp lệ. 'tinh tong' có dấu cách, '2x' bắt đầu bằng số, 'x*x' chứa dấu * nên không hợp lệ."},{"id":"P.28","g":2,"a":3,"lv":"NB","s":[{"t":"Trong NNLT Python, để gán cho biến x giá trị là 1, câu lệnh nào sau đây đúng?"}],"o":["1=x","x=1","x:=1","1=:x"],"k":1,"e":"x=1 gán giá trị 1 cho x. 1=x sai vì vế trái phải là tên biến; ':=' và '=:' không dùng cho lệnh gán thông thường."},{"id":"P.29","g":2,"a":3,"lv":"TH","s":[{"t":"Trong NNLT Python, cho đoạn chương trình sau:"},{"c":"a=1\nb=2\na,b=b,a"},{"t":"Sau khi thực hiện đoạn chương trình trên, giá trị của a và b là:"}],"o":["a=1, b=2","a=2, b=1","a=1, b=1","a=2, b=2"],"k":1,"e":"a,b = b,a hoán đổi giá trị hai biến: a nhận 2, b nhận 1."},{"id":"P.30","g":2,"a":4,"lv":"NB","s":[{"t":"Đưa dữ liệu ra màn hình dùng thủ tục nào?"}],"o":["print().","input().","type().","abs()."],"k":0,"e":"print() đưa dữ liệu ra màn hình; input() nhập dữ liệu từ bàn phím; type() cho biết kiểu dữ liệu."},{"id":"P.31","g":2,"a":4,"lv":"NB","s":[{"t":"Câu lệnh nào dùng để đưa dữ liệu từ bàn phím vào?"}],"o":["print().","input().","nhap().","enter()."],"k":1,"e":"input() dùng để nhập dữ liệu từ bàn phím. nhap(), enter() không phải lệnh của Python."},{"id":"P.32","g":2,"a":4,"lv":"VDT","s":[{"t":"Viết chương trình nhập vào 4 số và tính tổng của chúng. Dòng lệnh số mấy bị sai?"},{"c":"a = int(input(\"Nhập số a\"))\nb = float(input(\"Nhập số b\"))\nc = int(input(\"Nhập số c\"))\nd = input(\"Nhập số d\")\nprint(\"Tổng là: \", a+b+c+d)"}],"o":["Dòng 1, 2","Dòng 2, 4","Dòng 3, 5","Dòng 4"],"k":3,"e":"Dòng 4: d = input(...) không chuyển kiểu nên d là xâu kí tự; khi tính a+b+c+d sẽ báo lỗi cộng số với xâu. Dòng 2 dùng float vẫn đúng vì số thực cộng được với số nguyên."},{"id":"P.33","g":2,"a":5,"lv":"TH","s":[{"t":"Xác định kiểu và giá trị của biểu thức sau"},{"c":"4 + 5*6-34 >5*8-2"}],"o":["bool, True.","bool, true.","bool, False.","không xác định, false."],"k":2,"e":"Vế trái: 4 + 30 - 34 = 0; vế phải: 40 - 2 = 38. 0 > 38 sai nên biểu thức có kiểu bool, giá trị False (Python viết hoa chữ cái đầu: True/False)."},{"id":"P.34","g":2,"a":4,"lv":"VDT","s":[{"t":"Để nhập giá trị số thực cho biến x bạn An viết câu lệnh như sau:"},{"c":">>>x = input(\"Nhập số thực x: \")"},{"t":"Câu lệnh trên đúng theo yêu cầu đặt ra chưa?"}],"o":["Chương trình chạy đúng.","Chương trình báo lỗi không chạy.","Không xác định được lỗi.","Chương trình vẫn chạy nhưng không đúng yêu cầu đặt ra."],"k":3,"e":"input() luôn trả về xâu kí tự, nên x là xâu chứ không phải số thực. Chương trình không báo lỗi nhưng chưa đúng yêu cầu; cần viết x = float(input(...))."},{"id":"P.35","g":2,"a":3,"lv":"TH","s":[{"t":"Kết quả của dòng lệnh sau"},{"c":">>>x=6.7\n>>>type(x)"}],"o":["int.","float.","str.","double."],"k":1,"e":"6.7 có phần thập phân nên có kiểu float."},{"id":"P.36","g":2,"a":3,"lv":"TH","s":[{"t":"Kiểu dữ liệu của z sau khi thực hiện hai dòng lệnh sau:"},{"c":">>> x, y, z = 10, \"10\", 10\n>>> type(z)"}],"o":["int.","float.","double.","str."],"k":0,"e":"x, y, z = 10, \"10\", 10 gán lần lượt: z = 10 là số nguyên nên type(z) là int. (y mới là str.)"},{"id":"P.37","g":2,"a":3,"lv":"NB","s":[{"t":"Lệnh nào dùng để nhận biết kiểu dữ liệu của biến trong python?"}],"o":["type().","int().","size().","abs()."],"k":0,"e":"type() cho biết kiểu dữ liệu của biến hoặc giá trị. int() chuyển sang số nguyên, abs() lấy giá trị tuyệt đối."},{"id":"P.38","g":2,"a":3,"lv":"TH","s":[{"t":"Xác định kiểu của biểu thức sau?"},{"c":"\"34 + 28 -- 45 \""}],"o":["int.","float.","bool.","str."],"k":3,"e":"Toàn bộ nằm trong cặp dấu nháy kép nên đây là xâu kí tự (str), Python không tính phép toán bên trong."},{"id":"P.39","g":2,"a":4,"lv":"TH","s":[{"t":"Kết quả khi thực hiện lệnh sau là gì?"},{"c":"print(Chúc em thi tốt)"}],"o":["Chúc em thi tốt","'Chúc em thi tốt'","Chuc em thi tot","Báo lỗi"],"k":3,"e":"Chúc em thi tốt không đặt trong dấu nháy nên Python coi là tên biến, câu lệnh sai cú pháp nên báo lỗi. Muốn in chữ phải viết print(\"Chúc em thi tốt\")."},{"id":"P.40","g":2,"a":4,"lv":"TH","s":[{"t":"Kết quả khi thực hiện đoạn chương trình sau là gì?"},{"c":"x=1\ny=2\nprint('x+y')"}],"o":["1","2","3","x+y"],"k":3,"e":"'x+y' đặt trong dấu nháy là xâu kí tự nên in ra đúng chữ x+y, không tính tổng."},{"id":"P.41","g":2,"a":2,"lv":"TH","s":[{"t":"Kết quả của lệnh print(15 % 4) là:"}],"o":["3","3.75","4","1"],"k":0,"e":"15 % 4 là số dư của 15 chia 4: 15 = 4 × 3 + 3, nên kết quả là 3."},{"id":"P.42","g":2,"a":2,"lv":"TH","s":[{"t":"Biểu diễn nào sau đây là sai trong Python?"}],"o":["b*b>a*c, a*(1-a)+(a-b)>=0, 1/x-x<0.","(a-b)>c-d, 1//x-y>=2*x, b*b>a*c.","(a-b)>c-d, (a-b)<>b-a,12*a>5a.","(a-b)**0.5>x,1/x-y>=2*x,15*a>5."],"k":2,"e":"Phương án sai có (a-b)<>b-a (Python không có phép <>) và 5a (thiếu dấu *, phải viết 5*a). Các phương án khác đều viết đúng."},{"id":"P.43","g":2,"a":5,"lv":"VDT","s":[{"t":"Kết quả của đoạn chương trình sau:"},{"c":"x=2021\nprint((x%4==0 and x%100!=0) or x%400==0)"}],"o":["55.","True.","5.","False."],"k":3,"e":"2021 % 4 = 1 ≠ 0 nên vế (x%4==0 and ...) là False; 2021 % 400 ≠ 0 cũng False. False or False = False (2021 không phải năm nhuận)."},{"id":"P.44","g":2,"a":5,"lv":"TH","s":[{"t":"Cho x = True, y = False. Cho biết giá trị của biểu thức sau:"},{"c":"not((x or y ) and x )"}],"o":["True","False","x","1"],"k":1,"e":"x or y = True or False = True; True and x = True; not True = False."},{"id":"P.45","g":2,"a":5,"lv":"TH","s":[{"t":"Giá trị của hai biểu thức sau là True hay False?"},{"c":"50%3==1\n34//5==6"}],"o":["True, True.","False, False.","True, False.","False, True."],"k":3,"e":"50 % 3 = 2 nên 50%3==1 là False; 34 // 5 = 6 nên 34//5==6 là True."},{"id":"P.46","g":2,"a":5,"lv":"TH","s":[{"t":"Phát biểu nào sau đây bị sai khi nói về lệnh if?"}],"o":["Sau <điều kiện> cần có dấu \":\"","Khối lệnh tiếp theo không bắt buộc lùi vào 1 tab và thẳng hàng","Khi thực hiện lệnh, Python sẽ kiểm tra <điều kiện> nếu đúng thì thực hiện <khối lệnh>, ngược lại thì bỏ qua chuyển sang lệnh tiếp theo.","Tất cả phát biểu sai."],"k":1,"e":"Phát biểu sai: khối lệnh sau if BẮT BUỘC phải thụt lề (thường 4 dấu cách hoặc 1 tab) và thẳng hàng nhau; nếu không Python báo lỗi.","fix":1},{"id":"P.47","g":2,"a":5,"lv":"VDT","s":[{"t":"Tìm giá trị m và n thoả mãn (m+4) % 5 == 0 và n*2//3==5"}],"o":["m = 1, n = 8","m = 2, n = 9","m = 3, n = 10","m = 0, n = 7"],"k":0,"e":"m = 1: (1+4) % 5 = 0 ✓; n = 8: 8*2 // 3 = 16 // 3 = 5 ✓. Thử các phương án khác đều không thoả mãn cả hai điều kiện."},{"id":"P.48","g":2,"a":5,"lv":"TH","s":[{"t":"Kết quả của chương trình sau là gì?"},{"c":"x = 5\ny = 6\nif x > y:\n    print('Max:', x)\nelse:\n    print('Max:', y)"}],"o":["Max:5","Max:6","Max: 5","Max: 6"],"k":3,"e":"x = 5, y = 6 nên x > y sai, chạy nhánh else in print('Max:', y). Khi in nhiều giá trị cách nhau dấu phẩy, print chèn một dấu cách nên kết quả là 'Max: 6'."},{"id":"P.49","g":2,"a":5,"lv":"TH","s":[{"t":"Kết quả của chương trình sau là gì ?"},{"c":"x = 8\ny = 9\nif x > y:\n    print('x lớn hơn y')\nelif x==y:\n    print('x bằng y')\nelse:\n    print('x nhỏ hơn y')"}],"o":["x lớn hơn y","x bằng y","x nhỏ hơn y","Chương trình bị lỗi"],"k":2,"e":"x = 8, y = 9: x > y sai, x == y sai, nên chạy nhánh else in 'x nhỏ hơn y'."},{"id":"P.50","g":2,"a":5,"lv":"VDT","s":[{"t":"Năm nhuận là năm n chia hết cho 400 hoặc n chia hết cho 4 đồng thời không chia hết cho 100. Biểu thức biểu diễn kiểm tra năm nhuận là:"}],"o":["n % 400 == 0 or (n % 4 == 0 and n % 100 == 0)","n % 400 == 0 and (n % 4 == 0 or n % 100 != 0)","n % 400 != 0 or (n % 4 == 0 and n % 100 != 0)","n % 400 == 0 or (n % 4 == 0 and n % 100 != 0)"],"k":3,"e":"Năm nhuận: chia hết cho 400 HOẶC (chia hết cho 4 VÀ không chia hết cho 100) → n % 400 == 0 or (n % 4 == 0 and n % 100 != 0)."},{"id":"P.51","g":2,"a":5,"lv":"TH","s":[{"t":"Trong NNLT Python, câu lệnh sau cho kết quả trên màn hình là gì?"},{"c":"if 1<2 and 1>3: print('false')\nelse: print('true')"}],"o":["TRUE","true","FALSE","false"],"k":1,"e":"1<2 là True, 1>3 là False; True and False = False nên chạy nhánh else in xâu 'true' (đúng như trong dấu nháy, chữ thường)."},{"id":"P.52","g":2,"a":5,"lv":"TH","s":[{"t":"Trong Python, biểu thức nào dùng để kiểm tra số n là số chẵn?"}],"o":["n / 2 == 0","n // 2 == 0","n % 2 == 0","n * 2 == 0"],"k":2,"e":"n chẵn khi chia 2 dư 0: n % 2 == 0. n/2==0 hay n//2==0 chỉ đúng khi n = 0 (hoặc n = 1 với //)."},{"id":"P.53","g":2,"a":4,"lv":"NB","s":[{"t":"Trong NNLT Python, để nhập 1 số nguyên từ bàn phím cho biến n, ta chọn câu lệnh nào?"}],"o":["input('Nhập số nguyên n: ',n)","n=int(input('Nhập số nguyên n: '))","n=int('Nhập số nguyên n: ')","n:=int(input('Nhập số nguyên n: '))"],"k":1,"e":"n = int(input('...')): input nhận xâu từ bàn phím, int chuyển sang số nguyên rồi gán cho n."},{"id":"P.54","g":2,"a":5,"lv":"TH","s":[{"t":"Câu lệnh dưới đây cho kết quả là gì?"},{"c":"if 1>2: print('Sai')\nelse: print('Đúng')"}],"o":["Đúng","True","False","Sai"],"k":0,"e":"1 > 2 sai nên chạy nhánh else in xâu 'Đúng'."},{"id":"P.55","g":2,"a":6,"lv":"VDT","s":[{"t":"Câu lệnh sau cho kết quả là gì?"},{"c":"for i in range(10):\n    if i%2==1: print(i,end=\"\")"}],"o":["02468","13579","246810","1357"],"k":1,"e":"i chạy từ 0 đến 9; chỉ in i lẻ (i%2==1): 1, 3, 5, 7, 9; end=\"\" nên in liền nhau: 13579."},{"id":"P.56","g":2,"a":6,"lv":"VDT","s":[{"t":"Lệnh nào in ra màn hình các giá trị sau?"},{"c":"11111\n22222\n33333\n44444\n55555"}],"o":["for i in range(1, 6): print(i, i, i, i, i).","for i in range(1, 6): print(str(i)*5).","for i in range(1, 5): print(str(i)*5).","for i in range(0, 5): print(str(i)*5)."],"k":1,"e":"range(1, 6) cho i = 1..5; str(i)*5 lặp xâu 5 lần, ví dụ '11111'. print(i, i, i, i, i) in có dấu cách '1 1 1 1 1'; range(1,5) thiếu 5; range(0,5) bắt đầu từ 0."},{"id":"P.57","g":2,"a":6,"lv":"VDT","s":[{"t":"Điền phần còn thiếu ... trong đoạn code sau"},{"c":"for i in range(5, 0, …):\n    print(str(i)*5)"},{"t":"để được kết quả dưới đây:"},{"c":"55555\n44444\n33333\n22222\n11111"}],"o":["-1.","0.","None.","1."],"k":0,"e":"Cần i giảm từ 5 về 1 nên bước nhảy là -1: range(5, 0, -1) cho 5, 4, 3, 2, 1."},{"id":"P.58","g":2,"a":6,"lv":"TH","s":[{"t":"Trong Python, đoạn chương trình sau đưa ra kết quả gì?"},{"c":"for i in range(10, 0, -1):\n    print(i, end=' ')"}],"o":["10 9 8 7 6 5 4 3 2 1.","Đưa ra 10 dấu cách.","1 2 3 4 5 6 7 8 9 10.","Không đưa ra kết quả gì."],"k":0,"e":"range(10, 0, -1) cho i = 10, 9, ..., 1; end=' ' nên in trên cùng dòng, cách nhau dấu cách: 10 9 8 7 6 5 4 3 2 1."},{"id":"P.59","g":2,"a":6,"lv":"NB","s":[{"t":"Trong Python, câu lệnh nào dưới đây được viết đúng?"}],"o":["for i in range(10): prin(\"A\").","for i in range(10): print(\"A\").","for i in range(10): print(A).","for i in range(10) print(\"A\")."],"k":1,"e":"for i in range(10): print(\"A\") đúng cú pháp. prin sai tên hàm; print(A) thiếu nháy nên A là biến chưa có; thiếu dấu ':' sau range(10) là lỗi."},{"id":"P.60","g":2,"a":6,"lv":"VDT","s":[{"t":"Trong câu lệnh lặp:"},{"c":"j=0\nfor j in range(10):\n    j = j + 2\nprint(j)"},{"t":"Khi kết thúc câu lệnh trên, câu lệnh print(j) được thực hiện bao nhiêu lần?"}],"o":["10 lần.","1 lần.","5 lần.","Không thực hiện."],"k":1,"e":"print(j) không thụt lề nên nằm ngoài vòng lặp, chỉ chạy 1 lần sau khi lặp xong (in ra 11)."},{"id":"P.61","g":2,"a":6,"lv":"TH","s":[{"t":"Trong câu lệnh lặp:"},{"c":"j = 0\nfor j in range(10):\n    print(\"A\")"},{"t":"Khi kết thúc câu lệnh trên lệnh có bao nhiêu chữ \"A\" xuất hiện?"}],"o":["10 lần.","1 lần.","5 lần.","Không thực hiện."],"k":0,"e":"range(10) lặp 10 lần, mỗi lần in một chữ \"A\" nên có 10 chữ A."},{"id":"P.62","g":2,"a":6,"lv":"VDT","s":[{"t":"Cho đoạn chương trình:"},{"c":"j = 0\nfor i in range(5):\n    j = j + i\nprint(j)"},{"t":"Sau khi thực hiện chương trình giá trị của biến j bằng bao nhiêu?"}],"o":["10.","12.","15.","14."],"k":0,"e":"i chạy 0, 1, 2, 3, 4; j = 0 + 0 + 1 + 2 + 3 + 4 = 10."},{"id":"P.63","g":2,"a":6,"lv":"VDT","s":[{"t":"Đoạn chương trình sau giải bài toán nào?"},{"c":"T = 0\nfor i in range(1, 101):\n    if(i % 3 == 0 and i % 5 == 0):\n        T = T + i\nprint(T)"}],"o":["Tính tổng các số chia hết cho 3 hoặc 5 trong phạm vi từ 1 đến 100.","Tính tổng các số chia hết cho 3 hoặc 5 trong phạm vi từ 1 đến 101.","Tính tổng các số chia hết cho 3 và 5 trong phạm vi từ 1 đến 101.","Tính tổng các số chia hết cho 3 và 5 trong phạm vi từ 1 đến 100."],"k":3,"e":"range(1, 101) cho i từ 1 đến 100; điều kiện i % 3 == 0 and i % 5 == 0 nghĩa là chia hết cho cả 3 VÀ 5. Vậy T là tổng các số chia hết cho 3 và 5 từ 1 đến 100."},{"id":"P.64","g":2,"a":6,"lv":"VDT","s":[{"t":"Cho biết kết quả khi chạy đoạn chương trình sau:"},{"c":"s = 0\nfor i in range(3):\n    s = s+2*i\nprint(s)"}],"o":["12.","10.","8.","6."],"k":3,"e":"i = 0, 1, 2: s = 0 + 0 + 2 + 4 = 6."},{"id":"P.65","g":2,"a":5,"lv":"TF4","s":[{"t":"Cho đoạn chương trình Python sau:"},{"c":"1  n = int(input(\"Nhập vào một số nguyên n: \"))\n2  if n > 0:\n3  print(\"n là số nguyên dương\")\n4  else:\n5  print(\"n không phải là số nguyên dương\")"},{"t":"Các phát biểu sau đúng hay sai?"}],"f":[["Dòng 5 in ra màn hình giá trị n đã nhập trước đó.",false,"Sai: dòng 5 in ra câu thông báo 'n không phải là số nguyên dương', không in giá trị n."],["Dòng 3 và dòng 5 cần phải thụt lề.",true,"Đúng: dòng 3 và dòng 5 là khối lệnh của if/else nên phải thụt lề."],["Dòng 1 yêu cầu nhập một số nguyên n từ bàn phím",true,"Đúng: int(input(...)) nhập một số nguyên n."],["Dòng 2 trong đoạn chương trình trên có lỗi không thụt lề.",false,"Sai: dòng 2 (if n > 0:) không cần thụt lề; lỗi nằm ở dòng 3 và 5."]]},{"id":"P.66","g":2,"a":3,"lv":"TF4","s":[{"t":"Trong NNLT Python, cho đoạn chương trình sau:"},{"c":"x=1\ny=2.5\nx,y=y,x\nm=x+y"},{"t":"Các phát biểu sau đúng hay sai?"}],"f":[["Sau khi thực hiện lệnh x, y = y, x, giá trị của hai biến là x = 2.5, y = 1.",true,"Đúng: x, y = y, x hoán đổi nên x = 2.5, y = 1."],["Sau khi thực hiện chương trình, biến x có kiểu dữ liệu int, biến y có kiểu dữ liệu float.",false,"Sai: sau hoán đổi x = 2.5 kiểu float, y = 1 kiểu int (ngược lại với phát biểu)."],["Giá trị của biến m sau khi thực hiện chương trình là 3.5.",true,"Đúng: m = 2.5 + 1 = 3.5."],["Trong Python, không thể thực hiện phép cộng giữa một biến kiểu float và một biến kiểu int.",false,"Sai: Python cộng được float với int, kết quả là float."]]},{"id":"P.67","g":2,"a":5,"lv":"TF4","s":[{"t":"Cho đoạn chương trình Python sau:"},{"c":"1  x = int(input(\"Nhập vào một số nguyên x: \"))\n2  if x % 2 == 0:\n3      print(\"x là số chẵn\")\n4  else:\n5      print(\"x là số lẻ\")"},{"t":"Khẳng định nào sau đây là đúng và khẳng định nào là sai?"}],"f":[["Dòng 1 trong đoạn mã không có yêu cầu nhập gì cả.",false,"Sai: dòng 1 yêu cầu nhập một số nguyên x."],["Dòng 2 có tác dụng kiểm tra xem x có chia hết cho 2 không?",true,"Đúng: x % 2 == 0 kiểm tra x chia hết cho 2 (x chẵn)."],["Dòng 3 bị lỗi.",false,"Sai: dòng 3 viết đúng và đã thụt lề."],["Dòng 5 thiếu dấu chấm",false,"Sai: Python không cần dấu chấm cuối câu lệnh."]]},{"id":"P.68","g":2,"a":5,"lv":"TF4","s":[{"t":"Khi nói về biểu thức lôgic thì phát biểu nào sau đây là đúng, phát biểu nào sau đây là sai?"}],"f":[["Biểu thức lôgic có thể bao gồm các phép so sánh và phép toán lôgic.",true,"Đúng: biểu thức lôgic gồm phép so sánh và phép toán lôgic (and, or, not)."],["Biểu thức lôgic chỉ có thể nhận giá trị True hoặc False.",true,"Đúng: biểu thức lôgic chỉ nhận True hoặc False."],["Biểu thức lôgic có thể nhận giá trị None.",false,"Sai: None không phải giá trị lôgic True/False."],["Biểu thức \"3 < 5 and 2 > 1\" mang giá trị True.",true,"Đúng: 3 < 5 là True, 2 > 1 là True, True and True = True."]]},{"id":"P.69","g":2,"a":5,"lv":"TF4","s":[{"t":"Cho đoạn chương trình Python sau:"},{"c":"1  y = int(input('Nhập vào một số nguyên y: '))\n2  if y < 0:\n3      print(\"y là số nguyên âm\")\n4  else:\n5      print(\"y không phải là số nguyên âm\")"},{"t":"Khẳng định nào sau đây là đúng và khẳng định nào là sai?"}],"f":[["Đoạn mã trên đây lỗi ở dòng 3, 5",false,"Sai: dòng 3 và 5 đã thụt lề đúng, chương trình không lỗi."],["Nếu người dùng nhập vào số 0, chương trình sẽ in ra y không phải là số nguyên âm.",true,"Đúng: 0 < 0 sai nên in 'y không phải là số nguyên âm'."],["Nếu người dùng nhập vào số -3, kết quả in ra của chương trình sẽ là y là số nguyên âm.",true,"Đúng: -3 < 0 đúng nên in 'y là số nguyên âm'."],["Đoạn mã trên sử dụng cấu trúc điều kiện if...else",true,"Đúng: chương trình dùng cấu trúc if...else."]]},{"id":"P.70","g":2,"a":6,"lv":"TF4","s":[{"t":"Cho đoạn chương trình Python sau:"},{"c":"1  for i in range(0, 5):\n2      if i % 2 != 0:\n3          print(i)"},{"t":"Khẳng định nào sau đây là đúng và khẳng định nào là sai?"}],"f":[["Vòng lặp for i in range(0, 5) lặp qua các số từ 0 đến 4, và chỉ in các số chẵn.",false,"Sai: i % 2 != 0 nên chỉ in số LẺ (1 và 3)."],["Đoạn mã trên sẽ in ra 2 dòng",true,"Đúng: in 1 và 3, mỗi số một dòng → 2 dòng."],["Vòng lặp for i in range(0, 5) trong đoạn mã có 6 vòng lặp",false,"Sai: range(0, 5) gồm 0, 1, 2, 3, 4 → 5 vòng lặp."],["Khi thay đổi range(0, 5) thành range(1, 6), vòng lặp sẽ lặp qua các số 1, 2, 3, 4, 5, và chỉ in ra các số là 1, 2, 5.",false,"Sai: range(1, 6) lặp 1..5 và in các số lẻ 1, 3, 5 (không có 2)."]]},{"id":"P.71","g":2,"a":6,"lv":"TF4","s":[{"t":"Cho đoạn chương trình Python sau:"},{"c":"1  for i in range(7, 10):\n2      print(i, end=\" \")"},{"t":"Khẳng định nào sau đây là đúng và khẳng định nào là sai?"}],"f":[["Dòng 1 lặp qua các số từ 7 đến 9 và in chúng trên cùng một dòng.",true,"Đúng: range(7, 10) cho 7, 8, 9; end=\" \" nên in trên cùng một dòng."],["Đoạn mã trên sẽ in ra 4 số trên ba dòng khác nhau.",false,"Sai: chỉ in 3 số (7 8 9) trên một dòng."],["Dòng 1 lặp qua các số từ 7 đến 10 và in ra mỗi số trên một dòng.",false,"Sai: không có số 10 và các số in trên cùng một dòng."],["Khi thay đổi range(7, 10) thành range(5, 10), vòng lặp sẽ in ra các số từ 5 đến 9 trên cùng một dòng.",true,"Đúng: range(5, 10) cho 5..9, in trên một dòng."]]},{"id":"P.72","g":2,"a":6,"lv":"TF4","s":[{"t":"Cho đoạn chương trình Python sau:"},{"c":"1  for i in range(10, 0, -1):\n2      print(i, end=' ')"},{"t":"Khẳng định nào sau đây là đúng và khẳng định nào là sai?"}],"f":[["Dòng 1 lặp qua các số từ 10 về 1 theo thứ tự giảm dần và in chúng trên cùng một dòng.",true,"Đúng: in 10 9 8 ... 1 trên cùng một dòng."],["Tham số end=' ' trong hàm print() có tác dụng mỗi giá trị được in ra trên một dòng mới.",false,"Sai: end=' ' làm các giá trị in cách nhau dấu cách trên CÙNG một dòng, không xuống dòng."],["Đoạn mã trên sẽ in ra số 10 và dừng lại ngay lập tức.",false,"Sai: vòng lặp chạy đủ 10 lần."],["Nếu thay range(10, 0, -1) thành range(10, 0, 1) thì vòng lặp sẽ không thực thi vì không có bước nhảy âm.",true,"Đúng: range(10, 0, 1) rỗng vì bắt đầu 10 mà tăng dần thì không bao giờ tới 0, nên vòng lặp không thực hiện."]]},{"id":"P.79","g":2,"a":5,"lv":"TF4","s":[{"t":"Xét đoạn mã gán giá trị biến như sau: a=15; b=10; c=25. Hãy đánh giá tính đúng sai của các biểu thức điều kiện sau đây khi sử dụng trong câu lệnh rẽ nhánh:"}],"f":[["(a>b) and (c>a+b) là ĐÚNG.",false,"Sai: a > b đúng nhưng c > a+b là 25 > 25 sai, nên cả biểu thức sai, không phải ĐÚNG."],["not ((a==15) or (b<10)) là SAI.",true,"Đúng: (a==15) đúng nên (… or …) đúng, not đúng = sai → biểu thức SAI, đúng như phát biểu."],["(a/3==b/2) or (c%a==0) là ĐÚNG.",true,"Đúng: a/3 = 5.0 và b/2 = 5.0 bằng nhau nên biểu thức ĐÚNG."],["(b<0) or (a*2>c+10) là ĐÚNG.",false,"Sai: b<0 sai, a*2 = 30 > 35 sai, sai or sai = sai, không phải ĐÚNG."]]},{"id":"P.80","g":2,"a":5,"lv":"TF4","s":[{"t":"Cho các biểu thức logic. Khẳng định nào sau đây là đúng và khẳng định nào là sai?"}],"f":[["Biểu thức x>0 and x<10 sẽ đúng nếu x=5.",true,"Đúng: 5 > 0 và 5 < 10 nên biểu thức đúng."],["Để kiểm tra một số n không chia hết cho 5, ta có thể viết n % 5 != 0.",true,"Đúng: n % 5 != 0 nghĩa là n chia 5 có dư, tức không chia hết cho 5."],["Nếu biểu thức logic A là đúng và biểu thức logic B là sai, thì A or B sẽ trả về giá trị sai.",false,"Sai: A or B đúng khi ít nhất một vế đúng; A đúng nên A or B đúng."],["Phép toán logic 'NOT' được dùng để kết hợp hai hoặc nhiều điều kiện lại với nhau.",false,"Sai: not dùng để phủ định; kết hợp các điều kiện là and, or."]]},{"id":"P.81","g":2,"a":5,"lv":"TF4","s":[{"t":"Khẳng định nào sau đây là đúng và khẳng định nào là sai về câu lệnh rẽ nhánh if trong lập trình."}],"f":[["Câu lệnh rẽ nhánh if cho phép chương trình thực hiện các hành động khác nhau tùy thuộc vào giá trị của một biểu thức logic.",true,"Đúng: if chọn hành động theo giá trị biểu thức lôgic."],["Biểu thức logic dùng trong câu lệnh if có thể là một phép so sánh hoặc một tổ hợp các phép so sánh",true,"Đúng: điều kiện có thể là một phép so sánh hoặc kết hợp nhiều phép so sánh."],["Nếu biểu thức logic trong câu lệnh if trả về giá trị 'False', các lệnh trong khối 'if' sẽ được thực hiện.",false,"Sai: điều kiện False thì khối lệnh của if bị bỏ qua."],["Trong một câu lệnh if đơn giản (không có else), nếu điều kiện sai thì chương trình sẽ dừng lại.",false,"Sai: chương trình không dừng mà chuyển sang lệnh tiếp theo sau if."]]},{"id":"P.82","g":2,"a":5,"lv":"TF4","s":[{"t":"Khẳng định nào sau đây là đúng và khẳng định nào là sai về biểu thức logic và câu lệnh if cơ bản:"}],"f":[["Phép toán \"and\" trả về True nếu cả hai điều kiện con đều True.",true,"Đúng: and chỉ True khi cả hai vế True."],["Khi khối lệnh của if được viết ở các dòng tiếp theo thì các lệnh trong khối phải được thụt lề như nhau.",true,"Đúng: các lệnh trong cùng khối phải thụt lề như nhau."],["Nếu một biểu thức logic có giá trị False, thì câu lệnh theo sau if (không có else) sẽ được thực hiện.",false,"Sai: điều kiện False thì khối lệnh sau if không được thực hiện."],["Phép toán \"or\" trả về True chỉ khi cả hai điều kiện con đều True.",false,"Sai: or trả về True khi ít nhất một vế True."]]},{"id":"P.83","g":2,"a":5,"lv":"TF4","s":[{"t":"Về câu lệnh rẽ nhánh if trong lập trình, khẳng định nào sau đây là đúng và khẳng định nào là sai?"}],"f":[["Câu lệnh if được dùng để thực hiện một hành động dựa trên một điều kiện.",true,"Đúng."],["Nếu điều kiện trong if là đúng, khối lệnh sau if sẽ được thực hiện.",true,"Đúng: điều kiện đúng thì khối lệnh sau if được thực hiện."],["Câu lệnh if được dùng để thực hiện một hành động lặp đi lặp lại.",false,"Sai: lặp đi lặp lại là việc của câu lệnh lặp (for, while)."],["Biểu thức logic trong câu lệnh if luôn trả về giá trị số nguyên.",false,"Sai: biểu thức lôgic trả về True/False, không phải số nguyên."]]},{"id":"P.84","g":2,"a":4,"lv":"TF4","s":[{"t":"Khẳng định nào sau đây là đúng và khẳng định nào là sai khi nói về lệnh vào ra và chuyển đổi kiểu dữ liệu trong Python?"}],"f":[["Lệnh print(\"Kết quả:\",10+5) sẽ in ra màn hình Kết quả: 15.",true,"Đúng: 10+5 được tính bằng 15, print chèn dấu cách nên in 'Kết quả: 15'."],["Để nhập họ tên và tuổi của học sinh, nếu tuổi được nhập là một chuỗi số, không cần chuyển đổi kiểu dữ liệu khi chỉ muốn in ra màn hình cùng với tên.",true,"Đúng: chỉ in ra thì để dạng xâu cũng được, không cần chuyển kiểu."],["Khi thực hiện lệnh float(input()), người dùng có thể nhập cả số nguyên hoặc số thực và chương trình vẫn hoạt động đúng.",true,"Đúng: float() nhận được cả '5' lẫn '5.5'."],["Hàm int() có thể chuyển đổi thành công chuỗi \"12+45\" thành số nguyên 57.",false,"Sai: int(\"12+45\") báo lỗi vì xâu không phải một số nguyên; int() không tính biểu thức."]]},{"id":"P.85","g":2,"a":4,"lv":"TF4","s":[{"t":"Khẳng định nào sau đây là đúng và khẳng định nào là sai về lệnh vào ra và chuyển đổi kiểu dữ liệu trong Python:"}],"f":[["Lệnh input() luôn trả về giá trị kiểu chuỗi (string), bất kể dữ liệu người dùng nhập là gì.",true,"Đúng: input() luôn trả về xâu (str)."],["Để nhập một số nguyên từ bàn phím và sử dụng trong các phép toán, ta cần dùng int(input()).",true,"Đúng: muốn tính toán với số nguyên phải dùng int(input())."],["Thực hiện lệnh float(\"123,5\") sẽ chuyển đổi thành số thực 123,5.",false,"Sai: Python dùng dấu chấm thập phân; float(\"123,5\") báo lỗi."],["Hàm print() chỉ có thể hiển thị dữ liệu kiểu số hoặc chuỗi.",false,"Sai: print() in được nhiều kiểu dữ liệu khác (bool, danh sách...)."]]},{"id":"P.86","g":2,"a":3,"lv":"TF4","s":[{"t":"Trong Python, các phát biểu sau đây về biến và lệnh gán là đúng hay sai?"}],"f":[["Trong một số ngôn ngữ lập trình, nếu biến k được khai báo là kiểu số nguyên thì không thể gán cho k một giá trị dạng văn bản như \"Hello\".",true,"Đúng: ở các ngôn ngữ khai báo kiểu (như C, Pascal), biến kiểu số nguyên không nhận được xâu."],["Trong lệnh gán, vế trái phải là tên biến hợp lệ, vế phải là biểu thức có giá trị cần gán cho biến.",true,"Đúng: <tên biến> = <biểu thức>."],["Khi thực hiện lệnh gán giá trị mới cho một biến, giá trị cũ của biến sẽ được thay thế bằng giá trị mới.",true,"Đúng: giá trị mới thay thế giá trị cũ."],["Trong Python, có thể thực hiện lệnh Hieu = SoLon - SoBe ngay cả khi hai biến SoLon và SoBe chưa được tạo trước đó.",false,"Sai: biến phải được gán giá trị trước khi dùng, nếu không Python báo lỗi NameError."]]},{"id":"P.87","g":2,"a":3,"lv":"VDT","s":[{"t":"Đoạn lệnh sau thực hiện điều gì?"},{"c":"t = a\na = b\nb = t"}],"o":["Gán a và b bằng t.","Hoán đổi giá trị của hai biến a và b nhờ biến trung gian t.","Tính tổng a và b.","Báo lỗi vì t chưa được khai báo kiểu."],"k":1,"e":"Ba lệnh dùng biến trung gian t: lưu a vào t, gán b cho a, rồi gán t (giá trị cũ của a) cho b → hoán đổi giá trị của a và b. Python không cần khai báo kiểu biến."},{"id":"P.88","g":2,"a":3,"lv":"TH","s":[{"t":"Trong Python, lệnh gán có dạng tổng quát nào?"}],"o":["<biểu thức> = <tên biến>","<tên biến> = <biểu thức>","<tên biến> := <biểu thức>","<tên biến> == <biểu thức>"],"k":1,"e":"Lệnh gán: <tên biến> = <biểu thức>. Dấu == là phép so sánh; ':=' không phải lệnh gán thông thường trong chương trình học."},{"id":"P.89","g":2,"a":3,"lv":"TH","s":[{"t":"Lệnh nào sau đây bị lỗi khi thực hiện trong Python?"}],"o":["x = 5","x = \"5\"","5 = x","x = 5.0"],"k":2,"e":"5 = x bị lỗi vì vế trái là một số, không phải tên biến. Các lệnh còn lại gán số nguyên, xâu, số thực cho x đều hợp lệ."},{"id":"P.90","g":2,"a":3,"lv":"TH","s":[{"t":"Kết quả khi thực hiện các lệnh sau là gì?"},{"c":"x = 4\nx = x ** 2 - x\nprint(x)"}],"o":["4","8","12","16"],"k":2,"e":"x ** 2 tính trước: 4 ** 2 = 16, rồi 16 - 4 = 12."},{"id":"P.91","g":2,"a":4,"lv":"TH","s":[{"t":"Đoạn chương trình sau in ra kết quả gì?"},{"c":"print(\"Xin\", end=\" \")\nprint(\"chào\")"}],"o":["Xin và chào nằm trên hai dòng khác nhau","Xin chào","Xinchào","Báo lỗi"],"k":1,"e":"end=\" \" làm print không xuống dòng mà in thêm dấu cách, nên lệnh print sau in tiếp trên cùng dòng: 'Xin chào'."},{"id":"P.92","g":2,"a":4,"lv":"TH","s":[{"t":"Người dùng nhập 5 khi chạy đoạn chương trình sau. Kết quả in ra màn hình là:"},{"c":"n = input(\"n = \")\nprint(n * 2)"}],"o":["10","55","52","Báo lỗi"],"k":1,"e":"input() trả về xâu '5'; xâu nhân 2 là lặp xâu 2 lần: '55'."},{"id":"P.93","g":2,"a":4,"lv":"TH","s":[{"t":"Người dùng nhập 5 khi chạy đoạn chương trình sau. Kết quả in ra màn hình là:"},{"c":"n = int(input(\"n = \"))\nprint(n * 2)"}],"o":["10","55","25","Báo lỗi"],"k":0,"e":"int(input()) đổi '5' thành số 5; 5 * 2 = 10."},{"id":"P.94","g":2,"a":4,"lv":"VDT","s":[{"t":"Chương trình sau tính và in ra chu vi hình chữ nhật. Dòng lệnh còn thiếu là gì?"},{"c":"a = float(input(\"Chiều dài: \"))\nb = float(input(\"Chiều rộng: \"))\n..."}],"o":["print((a + b) * 2 = cv)","print(a + b * 2)","print((a + b) * 2)","print(a * b)"],"k":2,"e":"Chu vi hình chữ nhật = (dài + rộng) × 2 → print((a + b) * 2). a + b * 2 sai thứ tự tính; a * b là diện tích; đặt '= cv' trong print là sai cú pháp."},{"id":"P.95","g":2,"a":2,"lv":"TH","s":[{"t":"Kết quả của lệnh print(23 // 5) là:"}],"o":["4","4.6","3","5"],"k":0,"e":"23 // 5 lấy phần nguyên của 23 : 5 = 4,6 → 4."},{"id":"P.96","g":2,"a":3,"lv":"TH","s":[{"t":"Cho đoạn chương trình Python sau:"},{"c":"a = 17\nb = 5\nprint(a // b, a % b)"},{"t":"Kết quả in ra màn hình là:"}],"o":["3 2","3.4 2","2 3","3 5"],"k":0,"e":"17 // 5 = 3 (phần nguyên), 17 % 5 = 2 (số dư); print in hai giá trị cách nhau dấu cách: 3 2."},{"id":"P.97","g":2,"a":2,"lv":"TH","s":[{"t":"Kết quả của lệnh print(type(5 / 5)) là:"}],"o":["<class 'int'>","<class 'float'>","<class 'str'>","<class 'bool'>"],"k":1,"e":"Phép chia / luôn cho kết quả số thực: 5 / 5 = 1.0 nên kiểu là float."},{"id":"P.98","g":2,"a":2,"lv":"TH","s":[{"t":"Kết quả của lệnh print(\"Tin hoc\"*2) là:"}],"o":["Tin hoc Tin hoc","Tin hoc2","Tin hocTin hoc","2Tin hoc"],"k":2,"e":"Nhân xâu với số nguyên là lặp xâu: \"Tin hoc\"*2 = \"Tin hocTin hoc\" (không tự thêm dấu cách)."},{"id":"P.99","g":2,"a":4,"lv":"VDT","s":[{"t":"Người dùng lần lượt nhập 3 và 4 khi chạy chương trình sau. Kết quả in ra là:"},{"c":"a = int(input())\nb = int(input())\nprint(a ** 2 + b ** 2)"}],"o":["7","14","25","49"],"k":2,"e":"a = 3, b = 4: a ** 2 + b ** 2 = 9 + 16 = 25."},{"id":"P.100","g":2,"a":2,"lv":"TF4","s":[{"t":"Về ngôn ngữ lập trình bậc cao và Python, các phát biểu sau đúng hay sai?"}],"f":[["Chương trình viết bằng ngôn ngữ bậc cao cần được dịch sang ngôn ngữ máy để máy tính thực hiện.",true,"Đúng: phải dịch sang ngôn ngữ máy."],["Python có hai chế độ làm việc: gõ lệnh trực tiếp và soạn thảo chương trình.",true,"Đúng: chế độ gõ lệnh trực tiếp và chế độ soạn thảo."],["Python là ngôn ngữ máy nên máy tính hiểu được trực tiếp.",false,"Sai: Python là ngôn ngữ bậc cao, cần được dịch."],["Mỗi câu lệnh Python bắt buộc phải kết thúc bằng dấu chấm phẩy (;).",false,"Sai: câu lệnh Python không cần dấu chấm phẩy kết thúc."]]},{"id":"P.101","g":2,"a":2,"lv":"TF4","s":[{"t":"Về các phép toán số học trong Python, các phát biểu sau đúng hay sai?"}],"f":[["Biểu thức 9 // 2 có giá trị là 4.",true,"Đúng: 9 // 2 = 4."],["Biểu thức 9 / 3 có giá trị là 3 (kiểu int).",false,"Sai: 9 / 3 = 3.0, kiểu float (phép / luôn cho số thực)."],["Biểu thức 9 % 2 có giá trị là 1.",true,"Đúng: 9 % 2 = 1."],["Biểu thức 2 ** 4 có giá trị là 16.",true,"Đúng: 2 ** 4 = 16."]]},{"id":"P.102","g":2,"a":3,"lv":"TF4","s":[{"t":"Về quy tắc đặt tên biến trong Python, các phát biểu sau đúng hay sai?"}],"f":[["Tên biến chỉ gồm chữ cái tiếng Anh, chữ số và dấu gạch dưới.",true,"Đúng theo quy tắc trong sách giáo khoa: tên biến gồm chữ cái tiếng Anh, chữ số, dấu gạch dưới."],["Tên biến có thể chứa dấu cách.",false,"Sai: tên biến không được chứa dấu cách."],["Tên biến không được trùng với từ khóa.",true,"Đúng: không được trùng từ khoá như if, for..."],["Tên biến có thể bắt đầu bằng chữ số.",false,"Sai: tên biến không được bắt đầu bằng chữ số."]]},{"id":"P.103","g":2,"a":3,"lv":"TF4","s":[{"t":"Cho đoạn chương trình:"},{"c":"a = 10\nb = 4\nc = a // b + a % b"},{"t":"Các phát biểu sau đúng hay sai?"}],"f":[["Giá trị của a // b là 2.",true,"Đúng: 10 // 4 = 2."],["Giá trị của a % b là 2.",true,"Đúng: 10 % 4 = 2."],["Giá trị của c là 6.",false,"Sai: c = 2 + 2 = 4."],["Biến c có kiểu dữ liệu float.",false,"Sai: // và % với số nguyên cho kết quả số nguyên nên c có kiểu int."]]},{"id":"P.104","g":2,"a":4,"lv":"TF4","s":[{"t":"Về lệnh input() và print(), các phát biểu sau đúng hay sai?"}],"f":[["Lệnh input() có thể kèm một xâu thông báo để hướng dẫn người dùng nhập dữ liệu.",true,"Đúng: ví dụ input('Nhập n: ')."],["Lệnh print() chỉ in được một giá trị trong mỗi lần gọi.",false,"Sai: print in được nhiều giá trị, ví dụ print(a, b, c)."],["Lệnh print() mặc định in các giá trị cách nhau một dấu cách.",true,"Đúng: mặc định sep=' '."],["Dữ liệu nhập bằng input() luôn có kiểu số nguyên.",false,"Sai: input() luôn trả về xâu (str)."]]},{"id":"P.106","g":2,"a":5,"lv":"VDT","s":[{"t":"Cho đoạn chương trình:"},{"c":"x = 15\nif x % 3 == 0:\n    print(\"A\", end=\"\")\nif x % 5 == 0:\n    print(\"B\", end=\"\")\nif x % 2 == 0:\n    print(\"C\", end=\"\")"},{"t":"Kết quả in ra là:"}],"o":["A","B","AB","ABC"],"k":2,"e":"Ba lệnh if độc lập đều được kiểm tra: 15 % 3 == 0 → in A; 15 % 5 == 0 → in B; 15 % 2 == 1 nên không in C. end=\"\" nên in liền: AB."},{"id":"P.107","g":2,"a":5,"lv":"VDT","s":[{"t":"Cho đoạn chương trình:"},{"c":"x = 15\nif x % 3 == 0:\n    print(\"A\", end=\"\")\nelif x % 5 == 0:\n    print(\"B\", end=\"\")\nelse:\n    print(\"C\", end=\"\")"},{"t":"Kết quả in ra là:"}],"o":["A","B","AB","C"],"k":0,"e":"if...elif...else chỉ chạy MỘT nhánh đầu tiên đúng: 15 % 3 == 0 đúng nên in A rồi bỏ qua phần còn lại."},{"id":"P.108","g":2,"a":5,"lv":"VDT","s":[{"t":"Cho đoạn chương trình:"},{"c":"a = 4\nb = 7\nif a > b:\n    a, b = b, a\nprint(a, b)"},{"t":"Kết quả in ra là:"}],"o":["4 7","7 4","4 4","7 7"],"k":0,"e":"a = 4, b = 7: a > b sai nên không hoán đổi; in 4 7."},{"id":"P.109","g":2,"a":5,"lv":"VDT","s":[{"t":"Cho a = 8, b = 5. Kết quả của đoạn chương trình Python sau là gì?"},{"c":"if a > b:\n    print(a)\nelse:\n    print(b)"}],"o":["5","8","13","3"],"k":1,"e":"a = 8 > b = 5 nên chạy nhánh if, in a = 8 (in số lớn hơn)."}],"essays":[{"id":"9.42","group":"theory","a":0,"stem":["Hãy nêu ít nhất bốn biện pháp để bảo vệ thông tin cá nhân và phòng tránh phần mềm độc hại khi sử dụng Internet."],"model":"- Đặt mật khẩu mạnh, không dùng chung mật khẩu cho nhiều tài khoản, bật xác thực hai yếu tố.\n- Không chia sẻ thông tin cá nhân (số căn cước, mật khẩu, mã OTP, địa chỉ nhà...) lên mạng hoặc cho người lạ.\n- Cài đặt và cập nhật phần mềm diệt virus; cập nhật hệ điều hành, phần mềm thường xuyên.\n- Không mở tệp đính kèm, không bấm vào đường link lạ; chỉ tải phần mềm từ nguồn chính thức.\n- Cẩn trọng khi dùng Wi-Fi công cộng, đăng xuất tài khoản khi dùng máy tính công cộng; sao lưu dữ liệu định kì.","kind":"ideas","cap":1.5,"ideas":[{"name":"Mật khẩu mạnh / không dùng chung / xác thực hai yếu tố","pt":0.375,"kw":["mat khau","xac thuc","hai yeu to","2 yeu to","hai lop","2 lop","2fa"]},{"name":"Không chia sẻ thông tin cá nhân cho người lạ / lên mạng","pt":0.375,"kw":["khong chia se","khong cung cap","khong dang","khong cong khai","han che chia se","thong tin ca nhan","rieng tu","can cuoc","otp"]},{"name":"Cài và cập nhật phần mềm diệt virus, cập nhật hệ điều hành","pt":0.375,"kw":["diet virus","chong virus","diet ma doc","antivirus","phan mem bao ve","cap nhat","windows defender","kaspersky","bkav"]},{"name":"Không mở tệp/đường link lạ, tải phần mềm từ nguồn tin cậy","pt":0.375,"kw":["link","lien ket la","duong dan la","tep dinh kem","tep la","file la","nguon chinh thuc","nguon tin cay","khong ro nguon","nguon goc","thu la","email la","crack"]},{"name":"Cẩn trọng Wi-Fi công cộng, đăng xuất, sao lưu, tường lửa","pt":0.375,"kw":["wifi","wi-fi","wi fi","cong cong","dang xuat","sao luu","tuong lua","firewall","backup"]}]},{"id":"11.17","group":"theory","a":1,"stem":["Hãy trình bày sự khác biệt cơ bản giữa vi phạm đạo đức và vi phạm pháp luật trong môi trường số, đồng thời giải thích tại sao việc nhận thức rõ cả hai loại vi phạm này lại đặc biệt quan trọng đối với người dùng mạng xã hội và internet."],"model":"Vi phạm pháp luật là hành vi trái quy định của Nhà nước, bị xử phạt hoặc truy cứu trách nhiệm (có biện pháp cưỡng chế); vi phạm đạo đức là hành vi trái chuẩn mực xã hội, bị dư luận xã hội và lương tâm lên án (dù đôi khi một hành vi vừa vi phạm đạo đức vừa vi phạm pháp luật, như lăng mạ người khác).\nNhận thức rõ cả hai giúp người dùng tránh hậu quả pháp lí (bị phạt, thậm chí phạt tù) và hậu quả xã hội (bị tẩy chay), biết ứng xử đúng, góp phần xây dựng cộng đồng mạng lành mạnh, văn minh.","kind":"ideas","cap":1.5,"ideas":[{"name":"Vi phạm pháp luật: trái quy định của Nhà nước, bị xử phạt/cưỡng chế","pt":0.5,"kw":["nha nuoc","cuong che","xu phat","bi phat","truy cuu","phat tien","phat tu","che tai","xu ly theo phap luat","xu li theo phap luat"]},{"name":"Vi phạm đạo đức: trái chuẩn mực xã hội, bị dư luận/lương tâm lên án","pt":0.5,"kw":["du luan","luong tam","tu giac","chuan muc","len an","tay chay","phe phan"]},{"name":"Tầm quan trọng: tránh hậu quả, ứng xử đúng, môi trường mạng lành mạnh","pt":0.5,"kw":["hau qua","lanh manh","van minh","tranh vi pham","ung xu dung","trach nhiem","an toan","bao ve ban than"]}]},{"id":"11.49","group":"theory","a":1,"stem":["Em hãy nêu ba hành vi vi phạm bản quyền thường gặp trên môi trường số và đề xuất cách ứng xử đúng tương ứng."],"model":"- Dùng phần mềm bẻ khoá (crack) → mua giấy phép hoặc dùng phần mềm miễn phí, nguồn mở thay thế.\n- Tải, chia sẻ phim, nhạc, sách lậu → sử dụng các nền tảng hợp pháp, mua bản quyền.\n- Sao chép bài viết, hình ảnh của người khác mà không ghi nguồn → xin phép tác giả, trích dẫn và ghi rõ nguồn khi sử dụng.","kind":"ideas","cap":1.5,"ideas":[{"name":"Hành vi: dùng phần mềm bẻ khoá, phần mềm lậu","pt":0.3,"kw":["crack","be khoa","phan mem lau","phan mem khong ban quyen","khong co ban quyen","key lau"]},{"name":"Hành vi: tải/chia sẻ phim, nhạc, sách, truyện lậu","pt":0.3,"kw":["phim","nhac","sach","truyen","game","tro choi","bai hat"]},{"name":"Hành vi: sao chép bài viết, hình ảnh không xin phép/không ghi nguồn","pt":0.3,"kw":["sao chep","copy","dao van","hinh anh","bai viet","dang lai","reup","re-up","khong ghi nguon"]},{"name":"Ứng xử: mua bản quyền/giấy phép, dùng phần mềm miễn phí, nguồn mở, nền tảng hợp pháp","pt":0.3,"kw":["mua ban quyen","mua giay phep","giay phep","nguon mo","mien phi","hop phap","chinh hang","tra phi","mua "]},{"name":"Ứng xử: xin phép tác giả, trích dẫn, ghi rõ nguồn","pt":0.3,"kw":["xin phep","ghi nguon","ghi ro nguon","trich dan","ghi ten tac gia","nguon goc"]}]},{"id":"11.50","group":"theory","a":1,"stem":["Theo em, học sinh cần làm gì để trở thành người dùng có trách nhiệm trên mạng xã hội?"],"model":"- Giao tiếp lịch sự, tôn trọng người khác; không bắt nạt, xúc phạm người khác.\n- Kiểm tra thông tin trước khi chia sẻ; không tạo, không lan truyền tin giả.\n- Tôn trọng quyền riêng tư và bản quyền: không đăng thông tin, hình ảnh của người khác khi chưa được phép; ghi nguồn khi sử dụng tác phẩm.\n- Bảo vệ thông tin cá nhân; báo cáo nội dung xấu, độc hại cho quản trị viên hoặc người có trách nhiệm.","kind":"ideas","cap":1.5,"ideas":[{"name":"Giao tiếp lịch sự, tôn trọng, không bắt nạt/xúc phạm","pt":0.375,"kw":["lich su","ton trong","van minh","khong xuc pham","bat nat","xuc pham","tu ngu","than thien"]},{"name":"Kiểm tra thông tin, không lan truyền tin giả","pt":0.375,"kw":["tin gia","kiem tra thong tin","xac minh","kiem chung","nguon chinh thong","sai su that","tin don"]},{"name":"Tôn trọng quyền riêng tư và bản quyền","pt":0.375,"kw":["rieng tu","ban quyen","ghi nguon","xin phep","hinh anh cua nguoi khac","thong tin cua nguoi khac"]},{"name":"Bảo vệ thông tin cá nhân","pt":0.375,"kw":["thong tin ca nhan","mat khau","bao mat","bao ve thong tin"]},{"name":"Báo cáo nội dung xấu, độc hại","pt":0.375,"kw":["bao cao","to cao","phan anh","noi dung xau","doc hai","quan tri vien"]}]},{"id":"P.77","group":"theory","a":3,"stem":["Cho đoạn mã giả sau: x=5; y=x+3; x=y*2; y=y-x. Hãy trình bày giá trị cuối cùng của biến x và y sau khi thực hiện các lệnh gán."],"model":"x = 5\ny = x + 3 = 8\nx = y * 2 = 16\ny = y - x = 8 - 16 = -8\nVậy giá trị cuối cùng: x = 16; y = -8.","kind":"values","cap":1.5,"values":[{"name":"Giá trị cuối cùng của x là 16","pt":0.75,"re":"x\\s*(=|la|bang|:)\\s*16(?!\\d|\\.\\d)"},{"name":"Giá trị cuối cùng của y là -8","pt":0.75,"re":"y\\s*(=|la|bang|:)\\s*(-|am\\s*|tru\\s*)\\s*8(?!\\d|\\.\\d)"}]},{"id":"P.78","group":"theory","a":3,"stem":["Giải thích sự khác biệt giữa tên biến hợp lệ và không hợp lệ trong lập trình, kèm theo ví dụ minh họa cho từng trường hợp."],"model":"Tên biến hợp lệ là tên tuân thủ đầy đủ các quy tắc đặt tên của ngôn ngữ lập trình, nên chương trình chạy không lỗi cú pháp:\n- Chỉ chứa chữ cái tiếng Anh, chữ số và dấu gạch dưới.\n- Không bắt đầu bằng chữ số (bắt đầu bằng chữ cái hoặc dấu gạch dưới).\n- Không trùng với từ khoá của ngôn ngữ.\n- Phân biệt chữ hoa và chữ thường.\nVí dụ hợp lệ: name, _x, xyzABC.\nTên biến không hợp lệ là tên vi phạm ít nhất một quy tắc, gây lỗi cú pháp: bắt đầu bằng chữ số, chứa kí tự đặc biệt (@, #, -...), trùng từ khoá, có khoảng trắng.\nVí dụ không hợp lệ: 2name (bắt đầu bằng số), My country (có khoảng trắng), for (là từ khoá).","kind":"ideas","cap":1.5,"ideas":[{"name":"Chỉ gồm chữ cái, chữ số, dấu gạch dưới (không kí tự đặc biệt)","pt":0.3,"kw":["gach duoi","ki tu dac biet","ky tu dac biet","chu cai","_"]},{"name":"Không bắt đầu bằng chữ số","pt":0.3,"kw":["bat dau bang chu so","bat dau bang so","khong bat dau","dau tien la so","dung dau"]},{"name":"Không trùng từ khoá","pt":0.3,"kw":["tu khoa","keyword"]},{"name":"Không chứa dấu cách (khoảng trắng)","pt":0.3,"kw":["dau cach","khoang trang","khoang cach"]},{"name":"Có ví dụ minh hoạ tên hợp lệ và không hợp lệ","pt":0.3,"kw":["vi du","vd"],"re":"(^|[^\\w])\\d+[a-z_]\\w*"}]},{"id":"P.73","group":"code","a":4,"stem":["Một trận đấu bóng giữa hai đội sẽ diễn ra trên sân vận động gồm hai loại chỗ ngồi: ghế ở hàng trước có giá là 500 nghìn đồng, ghế ở hàng sau có giá là 300 nghìn đồng. Ban tổ chức đã bán được x vé cho ghế hàng trước và y vé cho ghế hàng sau. Em hãy hoàn thiện chương trình dưới đây để nhập vào các biến x, y và đưa ra tổng số vé bán ra và tổng số tiền bán vé.",{"code":"x=int(input(...))\ny=int(...)\nprint(\"Tổng số vé:\",x+y)\nprint(\"Tổng số tiền:\",...)"},"Em viết lại toàn bộ chương trình hoàn chỉnh vào ô bên dưới (nhập x trước, y sau)."],"model":"x = int(input())\ny = int(input())\nprint(\"Tổng số vé:\", x+y)\nprint(\"Tổng số tiền:\", x*500 + y*300, \"nghìn đồng\")","kind":"code","cap":1.5,"tests":[{"in":["10","20"],"desc":"x = 10, y = 20","expect":[{"name":"Tổng số vé = 30","any":[30]},{"name":"Tổng tiền = 11000 nghìn đồng","any":[11000,11000000]}]},{"in":["3","0"],"desc":"x = 3, y = 0","expect":[{"name":"Tổng số vé = 3","any":[3]},{"name":"Tổng tiền = 1500 nghìn đồng","any":[1500,1500000]}]},{"in":["7","12"],"desc":"x = 7, y = 12","expect":[{"name":"Tổng số vé = 19","any":[19]},{"name":"Tổng tiền = 7100 nghìn đồng","any":[7100,7100000]}]}],"hints":[["input",0.15,"Có lệnh nhập input()"],["int\\s*\\(",0.1,"Có chuyển sang số nguyên int()"],["500",0.1,"Có dùng giá vé 500"],["300",0.1,"Có dùng giá vé 300"],["print",0.05,"Có lệnh in print()"]]},{"id":"P.74","group":"code","a":6,"stem":["Em hãy viết chương trình nhập vào từ bàn phím số tự nhiên n và tính tổng:",{"code":"S = 1 + 1/2 + 1/3 + ... + 1/n"}],"model":"S = 0\nn = int(input(\"Nhập số tự nhiên n: \"))\nfor i in range(1, n + 1):\n    S = S + 1/i\nprint(\"Với n = \", n, \"tổng cần tìm là: \", S)","kind":"code","cap":1.5,"tests":[{"in":["1"],"desc":"n = 1","expect":[{"name":"S = 1","approx":1.0}]},{"in":["4"],"desc":"n = 4","expect":[{"name":"S ≈ 2.0833","approx":2.0833333333}]},{"in":["10"],"desc":"n = 10","expect":[{"name":"S ≈ 2.9290","approx":2.928968254}]}],"hints":[["input",0.1,"Có lệnh nhập input()"],["int\\s*\\(",0.05,"Có chuyển sang số nguyên int()"],["for",0.15,"Có dùng vòng lặp for"],["range",0.1,"Có dùng range()"],["1\\s*/",0.1,"Có biểu thức 1/i"]]},{"id":"P.75","group":"code","a":4,"stem":["Viết chương trình nhập vào một số nguyên có hai chữ số, in ra chữ số hàng chục và chữ số hàng đơn vị của số đó."],"model":"n = int(input(\"Nhập số có hai chữ số: \"))\nchuc = n // 10\ndonvi = n % 10\nprint(\"Chữ số hàng chục:\", chuc)\nprint(\"Chữ số hàng đơn vị:\", donvi)","kind":"code","cap":1.5,"tests":[{"in":["47"],"desc":"n = 47","expect":[{"name":"In ra hàng chục 4 rồi hàng đơn vị 7","seq":[4,7]}]},{"in":["90"],"desc":"n = 90","expect":[{"name":"In ra hàng chục 9 rồi hàng đơn vị 0","seq":[9,0]}]},{"in":["15"],"desc":"n = 15","expect":[{"name":"In ra hàng chục 1 rồi hàng đơn vị 5","seq":[1,5]}]}],"hints":[["input",0.1,"Có lệnh nhập input()"],["int\\s*\\(",0.1,"Có chuyển sang số nguyên int()"],["//\\s*10",0.15,"Có phép // 10 (lấy hàng chục)"],["%\\s*10",0.15,"Có phép % 10 (lấy hàng đơn vị)"]]},{"id":"P.76","group":"code","a":6,"stem":["Viết chương trình nhập vào từ bàn phím số tự nhiên n và tính tổng",{"code":"S = 1 × 2 + 2 × 3 + 3 × 4 + ... + (n − 1) × n"}],"model":"S = 0\nn = int(input(\"Nhập số tự nhiên n: \"))\nfor i in range(2, n + 1):\n    S = S + (i - 1)*i\nprint(\"Với n = \", n, \"tổng cần tìm là: \", S)","kind":"code","cap":1.5,"tests":[{"in":["3"],"desc":"n = 3","expect":[{"name":"S = 8","approx":8}]},{"in":["5"],"desc":"n = 5","expect":[{"name":"S = 40","approx":40}]},{"in":["10"],"desc":"n = 10","expect":[{"name":"S = 330","approx":330}]}],"hints":[["input",0.1,"Có lệnh nhập input()"],["int\\s*\\(",0.05,"Có chuyển sang số nguyên int()"],["for",0.15,"Có dùng vòng lặp for"],["range",0.1,"Có dùng range()"],["\\*",0.1,"Có phép nhân *"]]},{"id":"P.105","group":"code","a":4,"stem":["Viết chương trình nhập vào bán kính r (số thực) của hình tròn, tính và in ra chu vi, diện tích hình tròn (lấy pi = 3.14)."],"model":"r = float(input(\"Nhập bán kính r: \"))\ncv = 2 * 3.14 * r\ndt = 3.14 * r * r\nprint(\"Chu vi:\", cv)\nprint(\"Diện tích:\", dt)","kind":"code","cap":1.5,"tests":[{"in":["1"],"desc":"r = 1","expect":[{"name":"Chu vi = 6.28","approx":6.28,"rel":0.002},{"name":"Diện tích = 3.14","approx":3.14,"rel":0.002}]},{"in":["2.5"],"desc":"r = 2.5","expect":[{"name":"Chu vi = 15.7","approx":15.7,"rel":0.002},{"name":"Diện tích = 19.625","approx":19.625,"rel":0.002}]},{"in":["10"],"desc":"r = 10","expect":[{"name":"Chu vi = 62.8","approx":62.8,"rel":0.002},{"name":"Diện tích = 314","approx":314,"rel":0.002}]}],"hints":[["input",0.1,"Có lệnh nhập input()"],["float\\s*\\(",0.1,"Có chuyển sang số thực float()"],["3\\.14",0.1,"Có dùng pi = 3.14"],["\\*",0.1,"Có phép nhân *"]]}]};
+const PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+
+/* ===== Cấu hình đề ===== */
+const MODES = {
+  quick: {name:"KIỂM TRA NHANH", minutes:5, mc:[1,2,3], tf:[1,1,2], mcPoint:1, essays:0,
+          note:"6 câu trắc nghiệm × 1 điểm = 6 điểm; 4 câu Đúng/Sai, mỗi ý đúng 0,25 điểm = 4 điểm. Tổng 10 điểm."},
+  full:  {name:"KIỂM TRA 45 PHÚT", minutes:45, mc:[3,3,6], tf:[1,1,2], mcPoint:0.25, essays:2,
+          note:"12 câu trắc nghiệm × 0,25 điểm = 3 điểm; 4 câu Đúng/Sai, mỗi ý đúng 0,25 điểm = 4 điểm; 2 câu tự luận × 1,5 điểm = 3 điểm (máy tự chấm). Tổng 10 điểm."}
+};
+/* mc/tf: [số câu Bài 9, Bài 11, Bài 16–20] */
+const TF_ITEM_POINT = 0.25;
+const LV_NAME = {NB:"Nhận biết", TH:"Thông hiểu", VDT:"Vận dụng", TF4:"Đúng/Sai", EQ:"Tự luận"};
+const HKEY = "tin10_hk1_lich_su_v1";
+const RUN_TIMEOUT = 5000;
+
+/* ===== Tiện ích ===== */
+const $ = id => document.getElementById(id);
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function pick(arr,n){ return shuffle(arr).slice(0,n); }
+function fmt(n){ return (Math.round(n*100)/100).toLocaleString('vi-VN',{maximumFractionDigits:2}); }
+function mmss(s){ s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,'0')+":"+String(s%60).padStart(2,'0'); }
+function norm(s){ return (s||"").toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[−–]/g,'-').replace(/\s+/g,' '); }
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+/* ===== Trình chạy Python (Pyodide trong Web Worker) ===== */
+const PY = { worker:null, state:"idle", waiters:[], seq:0, pending:{} };
+function pyStart(){
+  if(PY.state==="loading"||PY.state==="ready") return;
+  PY.state="loading";
+  try{
+    const src=document.getElementById('pyWorkerSrc').textContent;
+    PY.worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+    PY.worker.onmessage=ev=>{
+      const m=ev.data;
+      if(m.type==='ready'){ PY.state="ready"; PY.waiters.splice(0).forEach(f=>f(true)); updateRunButtons(); }
+      else if(m.type==='fail'){ PY.state="failed"; PY.waiters.splice(0).forEach(f=>f(false)); updateRunButtons(); }
+      else if(m.type==='result'){ const p=PY.pending[m.id]; if(p){ delete PY.pending[m.id]; p(m); } }
+    };
+    PY.worker.onerror=()=>{ if(PY.state==="loading"){ PY.state="failed"; PY.waiters.splice(0).forEach(f=>f(false)); updateRunButtons(); } };
+    PY.worker.postMessage({type:'init', base:PYODIDE_BASE});
+  }catch(e){ PY.state="failed"; }
+}
+function pyReady(timeoutMs){
+  if(PY.state==="ready") return Promise.resolve(true);
+  if(PY.state==="failed") return Promise.resolve(false);
+  pyStart();
+  return new Promise(res=>{ PY.waiters.push(res); setTimeout(()=>res(PY.state==="ready"),timeoutMs); });
+}
+async function pyRun(code, inputs){
+  if(!(await pyReady(60000))) return {out:"",err:"__NOPY__"};
+  const id=++PY.seq;
+  return new Promise(res=>{
+    const timer=setTimeout(()=>{
+      delete PY.pending[id];
+      try{ PY.worker.terminate(); }catch(e){}
+      PY.state="idle"; PY.worker=null; pyStart();           // khởi động lại trình chạy
+      res({out:"",err:"Chương trình chạy quá lâu (có thể bị lặp vô hạn) nên đã bị dừng."});
+    },RUN_TIMEOUT);
+    PY.pending[id]=m=>{ clearTimeout(timer); res({out:m.out||"",err:m.err||null}); };
+    PY.worker.postMessage({type:'run',id,code,inputs});
+  });
+}
+function updateRunButtons(){
+  document.querySelectorAll(".btn-run").forEach(b=>{ b.disabled = PY.state!=="ready"; });
+  document.querySelectorAll(".run-status.py").forEach(s=>{
+    s.textContent = PY.state==="ready" ? "Trình chạy Python đã sẵn sàng." :
+                    PY.state==="failed" ? "Không tải được trình chạy Python (kiểm tra mạng). Em vẫn làm bài bình thường; máy sẽ chấm sơ bộ." :
+                    "Đang tải trình chạy Python lần đầu (vài giây)…";
+  });
+}
+
+/* ===== Trạng thái ===== */
+let mode="quick", exam=null, timerId=null, reviewFilter="all";
+
+/* ===== Màn hình bắt đầu ===== */
+function renderNote(){
+  const m=MODES[mode]; $("note").innerHTML="";
+  const p1=el("div"); p1.append(el("b",null,"Cách chấm: "),document.createTextNode(m.note));
+  const p2=el("div"); p2.append(el("b",null,"Thời gian: "),document.createTextNode(m.minutes+" phút. Hết giờ hệ thống tự nộp bài. Sau khi nộp có điểm, nhận xét và giải thích chi tiết từng câu."));
+  $("note").append(p1,p2);
+  if(m.essays){ const p3=el("div"); p3.append(el("b",null,"Tự luận: "),document.createTextNode("1 câu lí thuyết và 1 câu viết chương trình Python. Câu lập trình được máy chạy thử với nhiều bộ dữ liệu để chấm; em có thể bấm \"Chạy thử\" để kiểm tra trước khi nộp.")); $("note").append(p3); }
+}
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{
+  mode=b.dataset.m; document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("on",x===b)); renderNote();
+}));
+try{ const last=JSON.parse(localStorage.getItem(HKEY+"_who")||"null"); if(last){ $("iName").value=last.n||""; $("iClass").value=last.c||""; } }catch(e){}
+$("btnStart").addEventListener("click",start);
+["iName","iClass"].forEach(id=>$(id).addEventListener("keydown",e=>{ if(e.key==="Enter") start(); }));
+
+function start(){
+  const name=$("iName").value.trim().replace(/\s+/g," "), cls=$("iClass").value.trim().toUpperCase();
+  $("iName").classList.toggle("err",!name); $("iClass").classList.toggle("err",!cls);
+  if(!name||!cls){ $("startErr").textContent="Vui lòng nhập đầy đủ họ tên và lớp."; return; }
+  $("startErr").textContent="";
+  try{ localStorage.setItem(HKEY+"_who",JSON.stringify({n:name,c:cls})); }catch(e){}
+  const m=MODES[mode];
+  const by=(g,tf)=>DATA.qs.filter(q=>q.g===g && (!!q.f)===tf);
+  let mcs=[], tfs=[];
+  [0,1,2].forEach(g=>{ mcs.push(...pick(by(g,false),m.mc[g])); tfs.push(...pick(by(g,true),m.tf[g])); });
+  mcs=shuffle(mcs); tfs=shuffle(tfs);
+  const items=[];
+  mcs.forEach(q=>items.push({q,type:"mc",order:q.fix?[0,1,2,3]:shuffle([0,1,2,3]),ans:null}));
+  tfs.forEach(q=>items.push({q,type:"tf",ans:[null,null,null,null]}));
+  if(m.essays){
+    const th=pick(DATA.essays.filter(e=>e.group==="theory"),1)[0];
+    const cd=pick(DATA.essays.filter(e=>e.group==="code"),1)[0];
+    [th,cd].forEach(q=>items.push({q,type:"es",ans:""}));
+    pyStart();                         // tải trước trình chạy Python
+  }
+  exam={mode,name,cls,items,start:Date.now(),end:Date.now()+m.minutes*60000,done:false};
+  $("exName").textContent=name; $("exClass").textContent=cls;
+  $("hdTitle").textContent=m.name+" – TIN HỌC 10";
+  $("vStart").classList.add("hidden"); $("vExam").classList.remove("hidden");
+  $("result").innerHTML=""; $("filter").classList.add("hidden");
+  renderQuestions(false);
+  $("bar").classList.remove("hidden");
+  $("timer").classList.add("show"); $("timer").classList.remove("low");
+  tick(); timerId=setInterval(tick,500);
+  window.scrollTo({top:0});
+}
+function tick(){
+  if(!exam||exam.done) return;
+  const left=Math.round((exam.end-Date.now())/1000);
+  $("tm").textContent=mmss(left); $("timer").classList.toggle("low",left<=60);
+  if(left<=0) finish(true);
+}
+
+/* ===== Vẽ câu hỏi ===== */
+function totalChoices(){ return exam.items.reduce((s,it)=>s+(it.type==="tf"?4:1),0); }
+function answeredCount(){ return exam.items.reduce((s,it)=>s+(it.type==="mc"?(it.ans!=null?1:0):it.type==="tf"?it.ans.filter(x=>x!=null).length:(it.ans.trim()?1:0)),0); }
+function updateProgress(){
+  const a=answeredCount(), t=totalChoices();
+  $("exProg").textContent="Đã trả lời "+a+"/"+t+" mục";
+  $("barLeft").textContent=a<t?("Còn "+(t-a)+" mục chưa làm"):"Đã trả lời hết ✓";
+}
+function stemNodes(segs){
+  const f=document.createDocumentFragment();
+  segs.forEach((s,i)=>{
+    if(typeof s==="string") s={t:s};
+    if(s.code!=null) s={c:s.code};
+    if(s.c!=null) f.append(el("pre","code",s.c));
+    else f.append(el("p",i===0?"stem":"stem-t",s.t));
+  });
+  return f;
+}
+const looksCode = t => /[=()%*<>\[\]]|\bprint\b|\binput\b/.test(t);
+
+function renderQuestions(review){
+  const box=$("qList"); box.innerHTML=""; box.classList.toggle("rv",review);
+  const m=MODES[exam.mode]; let n=0; const seen={};
+  exam.items.forEach((it,idx)=>{
+    n++;
+    if(!seen[it.type]){ seen[it.type]=1;
+      box.append(el("div","sec-title", it.type==="mc"?"PHẦN I. Trắc nghiệm nhiều phương án lựa chọn ("+fmt(m.mcPoint)+" điểm/câu)":
+        it.type==="tf"?"PHẦN II. Trắc nghiệm Đúng/Sai (mỗi ý đúng "+fmt(TF_ITEM_POINT)+" điểm)":"PHẦN III. Tự luận (1,5 điểm/câu – máy tự chấm)")); }
+    const q=it.q, card=el("div","card q"); card.dataset.idx=idx;
+    const hd=el("div","qh");
+    hd.append(el("span","qno","Câu "+n), el("span","chip",it.type==="mc"?"4 LỰA CHỌN":it.type==="tf"?"ĐÚNG / SAI":(q.group==="code"?"TỰ LUẬN – LẬP TRÌNH":"TỰ LUẬN")));
+    if(review){
+      const r=itemResult(it); let cls="bad", txt;
+      if(it.type==="mc"){ txt=r.ok?"Đúng":(it.ans==null?"Chưa làm":"Sai"); if(r.ok) cls="ok"; }
+      else if(it.type==="tf"){ txt=r.right+"/4 ý đúng"; cls=r.right===4?"ok":(r.right>=2?"mid":"bad"); }
+      else { txt="Tự luận"; cls=r.pt>=r.max-1e-9?"ok":(r.pt>=r.max/2?"mid":"bad"); }
+      hd.append(el("span","res-tag "+cls,txt+" • "+fmt(r.pt)+" đ"));
+      card.dataset.full=(r.pt>=r.max-1e-9)?"1":"0";
+    }
+    hd.append(el("span","topic",DATA.areas[q.a]+" • "+(it.type==="es"?"Tự luận":(LV_NAME[q.lv]||q.lv))));
+    card.append(hd, stemNodes(it.type==="es"?q.stem:q.s));
+
+    if(it.type==="mc") renderMC(it,card,review);
+    else if(it.type==="tf") renderTF(it,card,review);
+    else renderES(it,card,review);
+    box.append(card);
+  });
+  if(!review) updateProgress();
+  applyFilter();
+}
+
+function renderMC(it,card,review){
+  const q=it.q, opts=el("div","opts");
+  it.order.forEach((oi,pos)=>{
+    const b=el("button","opt"); b.type="button";
+    const tx=el("span","tx"+(q.g===2&&looksCode(q.o[oi])?" mono":""),q.o[oi]);
+    b.append(el("span","rd"),el("span","lt","ABCD"[pos]+"."),tx);
+    if(it.ans===oi) b.classList.add("sel");
+    if(review){
+      if(oi===q.k){ b.classList.add("ok"); b.append(el("span","mark ok",it.ans===oi?"✓ Em chọn – Đúng":"Đáp án đúng")); }
+      else if(it.ans===oi){ b.classList.add("bad"); b.append(el("span","mark bad","✗ Em chọn")); }
+    } else b.addEventListener("click",()=>{ it.ans=oi; opts.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); updateProgress(); });
+    opts.append(b);
+  });
+  card.append(opts);
+  if(review){
+    const ex=el("div","expl"), pos=it.order.indexOf(q.k);
+    if(it.ans==null) ex.append(el("div",null,"⚠ Em chưa chọn đáp án cho câu này."));
+    const al=el("div","ans-line"); al.append(el("b",null,"Đáp án đúng: "+"ABCD"[pos]+". "),document.createTextNode(q.o[q.k]));
+    const why=el("div"); why.append(el("b",null,"Giải thích: "),document.createTextNode(q.e));
+    ex.append(al,why); card.append(ex);
+  }
+}
+
+function renderTF(it,card,review){
+  const q=it.q;
+  q.f.forEach((f,i)=>{
+    const wrap=el("div","tfwrap"), row=el("div","tfrow");
+    row.append(el("span","lt","abcd"[i]+")"),el("span","tx",f[0]));
+    const bt=el("div","tfbtns"), bT=el("button","tfb t","Đúng"), bF=el("button","tfb f","Sai"); bT.type=bF.type="button";
+    if(it.ans[i]===true) bT.classList.add("on"); if(it.ans[i]===false) bF.classList.add("on");
+    if(!review){
+      bT.addEventListener("click",()=>{ it.ans[i]=true; bT.classList.add("on"); bF.classList.remove("on"); updateProgress(); });
+      bF.addEventListener("click",()=>{ it.ans[i]=false; bF.classList.add("on"); bT.classList.remove("on"); updateProgress(); });
+    }
+    bt.append(bT,bF); row.append(bt); wrap.append(row);
+    if(review){
+      const a=it.ans[i]; row.classList.add(a==null?"na":(a===f[1]?"ok":"bad"));
+      const ex=el("div","tfex");
+      const head=a==null?"⚠ Chưa chọn. ":(a===f[1]?"✓ Em chọn đúng. ":"✗ Em chọn "+(a?"Đúng":"Sai")+" – chưa chính xác. ");
+      ex.append(el("b",null,head+"Đáp án: "+(f[1]?"ĐÚNG":"SAI")+". "),document.createTextNode(f[2].replace(/^(Đúng|Sai)(:|\.)\s*/,"")));
+      wrap.append(ex);
+    }
+    card.append(wrap);
+  });
+}
+
+function renderES(it,card,review){
+  const q=it.q, isCode=q.group==="code";
+  if(!review){
+    const box=el("div","essay-box");
+    const ta=el("textarea","essay-ta"+(isCode?" code":""));
+    ta.value=it.ans; ta.placeholder=isCode?"# Viết chương trình Python của em ở đây\n":"Em trình bày câu trả lời ở đây…";
+    ta.setAttribute("spellcheck","false"); if(isCode){ ta.setAttribute("autocapitalize","off"); ta.setAttribute("autocorrect","off"); }
+    ta.addEventListener("input",()=>{ it.ans=ta.value; updateProgress(); });
+    ta.addEventListener("keydown",e=>{ if(isCode&&e.key==="Tab"){ e.preventDefault(); const s=ta.selectionStart; ta.setRangeText("    ",s,ta.selectionEnd,"end"); it.ans=ta.value; } });
+    box.append(ta);
+    box.append(el("div","essay-hint",isCode?"Mẹo: dùng phím Tab (hoặc 4 dấu cách) để thụt lề. Bấm \"Chạy thử\" để kiểm tra chương trình trước khi nộp.":"Trình bày đầy đủ các ý, mỗi ý một dòng (gạch đầu dòng)."));
+    if(isCode){
+      const rb=el("div","runbox"), row=el("div","runrow");
+      const col=el("div"); col.style.flex="1"; col.append(el("div","lbl2","Dữ liệu vào để chạy thử (mỗi dòng một giá trị):"));
+      const inp=el("textarea","run-in"); inp.value=q.tests[0].in.join("\n"); col.append(inp);
+      const btn=el("button","btn-run","▶ Chạy thử"); btn.type="button"; btn.disabled=PY.state!=="ready";
+      row.append(col,btn);
+      const outp=el("div","run-out"); outp.textContent="(Kết quả chạy thử hiện ở đây)";
+      const st=el("div","run-status py");
+      btn.addEventListener("click",async()=>{
+        btn.disabled=true; outp.textContent="Đang chạy…";
+        const lines=inp.value.split("\n").map(s=>s.replace(/\r/g,"")).filter((s,i,a)=>!(i===a.length-1&&s===""));
+        const r=await pyRun(ta.value,lines);
+        outp.textContent=r.out||"";
+        if(r.err&&r.err!=="__NOPY__"){ outp.append(el("span","err",(r.out?"\n":"")+"Lỗi: "+r.err)); }
+        if(r.err==="__NOPY__") outp.textContent="Không tải được trình chạy Python.";
+        if(!r.out&&!r.err) outp.textContent="(Chương trình không in ra gì)";
+        btn.disabled=PY.state!=="ready";
+      });
+      rb.append(row,outp,st); box.append(rb);
+      setTimeout(updateRunButtons,0);
+    }
+    card.append(box); return;
+  }
+  // ----- Xem lại -----
+  const g=it.grade||{pt:0,items:[]};
+  const yours=el("div","yours"); yours.append(el("b",null,"Bài làm của em:"));
+  yours.append(el("pre",isCode?"code":null,it.ans.trim()?it.ans:"(Em chưa làm câu này)"));
+  card.append(yours);
+  const rub=el("div","rubric");
+  rub.append(el("div","rh",(isCode?"Kết quả chạy thử chương trình":"Các ý chấm")+" – được "+fmt(g.pt)+"/"+fmt(q.cap)+" điểm"));
+  g.items.forEach(x=>{
+    const ri=el("div","ri "+(x.ok?"ok":"no"));
+    ri.append(el("span","ic",x.ok?"✓":"✗"));
+    const body=el("div"); body.append(el("div",null,x.name));
+    if(x.detail){ const d=el("div","tcase"); d.append(el("pre",null,x.detail)); body.append(d); }
+    ri.append(body); if(x.pt!=null) ri.append(el("span","rp",(x.ok?"+":"")+fmt(x.ok?x.pt:0)+" đ"));
+    rub.append(ri);
+  });
+  card.append(rub);
+  if(g.note) card.append(el("div","auto-note",g.note));
+  const md=el("div","model expl"); md.append(el("b",null,"Lời giải mẫu (theo đề cương):"),el("pre",isCode?"code":null,q.model));
+  card.append(md);
+  card.append(el("div","auto-note","Điểm tự luận do máy chấm tự động theo các ý chính / bộ dữ liệu thử nên chỉ mang tính tham khảo. Thầy cô có thể chấm lại khi cần."));
+}
+
+/* ===== Chấm tự luận ===== */
+function gradeIdeas(q,text){
+  const t=" "+norm(text)+" "; const items=[]; let pt=0;
+  const tooShort=norm(text).replace(/[^a-z0-9]/g,"").length<12;
+  (q.ideas||[]).forEach(idea=>{
+    let ok=!tooShort && (idea.kw.some(k=>t.includes(k)) || (idea.re && new RegExp(idea.re).test(t)));
+    if(ok) pt+=idea.pt;
+    items.push({name:idea.name,ok,pt:idea.pt});
+  });
+  (q.values||[]).forEach(v=>{
+    const ok=new RegExp(v.re).test(t.replace(/\s+/g," "));
+    if(ok) pt+=v.pt; items.push({name:v.name,ok,pt:v.pt});
+  });
+  return {pt:Math.min(q.cap,Math.round(pt*100)/100),items};
+}
+function numsOf(out){ return (out.match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi)||[]).map(Number); }
+function checkExp(ex,out){
+  const ns=numsOf(out);
+  if(ex.any) return ns.some(v=>ex.any.some(a=>Math.abs(v-a)<1e-9));
+  if(ex.approx!=null){ const tol=Math.max(0.006,(ex.rel||0)*Math.abs(ex.approx)); return ns.some(v=>Math.abs(v-ex.approx)<=tol); }
+  if(ex.seq){ let k=0; for(const v of ns){ if(Math.abs(v-ex.seq[k])<1e-9){ k++; if(k===ex.seq.length) return true; } } return false; }
+  return false;
+}
+function hintScore(q,code,cap){
+  let s=0; (q.hints||[]).forEach(([re,p])=>{ if(new RegExp(re).test(code)) s+=p; }); return Math.min(cap,s);
+}
+async function gradeCode(q,code){
+  const items=[];
+  if(!code.trim()) return {pt:0,items:[{name:"Em chưa viết chương trình",ok:false}]};
+  const total=q.tests.reduce((s,t)=>s+t.expect.length,0);
+  let passed=0, ranOk=false, noPy=false;
+  for(const t of q.tests){
+    const r=await pyRun(code,t.in);
+    if(r.err==="__NOPY__"){ noPy=true; break; }
+    if(!r.err && r.out.trim()) ranOk=true;
+    t.expect.forEach(ex=>{
+      const ok=!r.err && checkExp(ex,r.out); if(ok) passed++;
+      const detail="Dữ liệu vào: "+t.desc+"\nMáy in ra: "+(r.out.trim()?r.out.trim():"(không in gì)")+(r.err?"\nLỗi: "+r.err:"");
+      items.push({name:"Bộ test "+t.desc+": "+ex.name,ok,pt:+(1.25/total).toFixed(2),detail});
+    });
+  }
+  if(noPy){
+    const pt=Math.round(hintScore(q,code,0.5)*2*100)/100;
+    return {pt:Math.min(1,pt),items:(q.hints||[]).map(([re,p,lb])=>({name:lb,ok:new RegExp(re).test(code),pt:p*2})),
+            note:"Không tải được trình chạy Python (máy không có mạng) nên chỉ chấm sơ bộ theo cấu trúc chương trình, tối đa 1 điểm. Thầy cô cần chấm lại câu này."};
+  }
+  let pt=0, note=null;
+  const usesInput=/input\s*\(/.test(code);
+  if(ranOk && usesInput){ pt+=0.25; items.unshift({name:"Chương trình chạy được, có nhập dữ liệu và in kết quả",ok:true,pt:0.25}); }
+  else items.unshift({name:"Chương trình chạy được, có nhập dữ liệu và in kết quả",ok:false,pt:0.25});
+  pt+=1.25*passed/total;
+  if(!ranOk){ const h=hintScore(q,code,0.5); if(h>pt){ pt=h; note="Chương trình bị lỗi khi chạy nên chỉ được điểm phần cấu trúc đã viết đúng ("+fmt(h)+" đ). Hãy xem lỗi trong bảng trên và so với lời giải mẫu."; } }
+  return {pt:Math.min(q.cap,Math.round(pt*100)/100),items,note};
+}
+
+/* ===== Chấm điểm ===== */
+function itemResult(it){
+  const m=MODES[exam.mode];
+  if(it.type==="mc"){ const ok=it.ans===it.q.k; return {ok,pt:ok?m.mcPoint:0,max:m.mcPoint}; }
+  if(it.type==="tf"){ let right=0; it.q.f.forEach((f,i)=>{ if(it.ans[i]===f[1]) right++; }); return {right,pt:right*TF_ITEM_POINT,max:4*TF_ITEM_POINT}; }
+  return {pt:(it.grade?it.grade.pt:0),max:it.q.cap};
+}
+function askSubmit(){
+  const t=totalChoices(), a=answeredCount();
+  showModal("Nộp bài?", a<t?"Em còn "+(t-a)+" mục chưa trả lời. Em có chắc muốn nộp bài không?":"Em đã trả lời hết. Nộp bài để xem điểm và đáp án?",
+    [["Làm tiếp","btn-sec",hideModal],["Nộp bài","btn-red",()=>{hideModal();finish(false);}]]);
+}
+$("btnSubmit").addEventListener("click",askSubmit);
+
+async function finish(auto){
+  if(!exam||exam.done) return;
+  exam.done=true; clearInterval(timerId);
+  exam.used=Math.min(Math.round((Date.now()-exam.start)/1000),MODES[exam.mode].minutes*60);
+  $("timer").classList.remove("show","low"); $("bar").classList.add("hidden");
+  const es=exam.items.filter(i=>i.type==="es");
+  if(es.length){
+    $("grading").classList.remove("hidden");
+    for(const it of es){
+      it.grade = it.q.kind==="code" ? await gradeCode(it.q,it.ans) : gradeIdeas(it.q,it.ans);
+    }
+    $("grading").classList.add("hidden");
+  }
+  let score=0, mcR=0, mcN=0, tfR=0, tfN=0, esP=0, esM=0; const areaStat={};
+  exam.items.forEach(it=>{
+    const r=itemResult(it); score+=r.pt;
+    const a=it.q.a; areaStat[a]=areaStat[a]||{pt:0,max:0}; areaStat[a].pt+=r.pt; areaStat[a].max+=r.max;
+    if(it.type==="mc"){ mcN++; if(r.ok) mcR++; } else if(it.type==="tf"){ tfN+=4; tfR+=r.right; } else { esP+=r.pt; esM+=r.max; }
+  });
+  score=Math.round(score*100)/100; exam.score=score;
+  saveHistory();
+  renderResult(auto,score,{mcR,mcN,tfR,tfN,esP,esM},areaStat);
+  renderQuestions(true);
+  $("filter").classList.remove("hidden"); $("exProg").textContent="Đã nộp bài";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function rankOf(s){
+  if(s>=9) return {t:"Xuất sắc",c:"#15803d",bg:"#dcfce7",msg:"Em nắm rất chắc kiến thức. Hãy giữ phong độ và thử sức với lượt mới."};
+  if(s>=8) return {t:"Giỏi",c:"#1d4ed8",bg:"#dbeafe",msg:"Kết quả tốt! Chỉ còn vài lỗi nhỏ – xem lại các câu sai bên dưới để đạt điểm tuyệt đối."};
+  if(s>=6.5) return {t:"Khá",c:"#0e7490",bg:"#cffafe",msg:"Em đã hiểu phần lớn kiến thức nhưng còn nhầm lẫn ở một số nội dung. Hãy đọc kĩ phần giải thích và ôn lại các mục còn yếu."};
+  if(s>=5) return {t:"Trung bình",c:"#b45309",bg:"#fef3c7",msg:"Em đạt yêu cầu nhưng kiến thức chưa vững. Nên ôn lại đề cương theo từng nội dung, chú ý các câu Đúng/Sai."};
+  return {t:"Chưa đạt",c:"#dc2626",bg:"#fee2e2",msg:"Em cần ôn tập lại nhiều hơn. Hãy đọc lại sách giáo khoa, xem kĩ giải thích từng câu bên dưới rồi làm lại lượt mới."};
+}
+function renderResult(auto,score,S,areaStat){
+  const r=rankOf(score), box=$("result"); box.innerHTML="";
+  const card=el("div","card result"), top=el("div","rtop");
+  const ring=el("div","score"); ring.style.setProperty("--p",score*10); ring.style.setProperty("--c",r.c);
+  const inn=el("div","in"), nn=el("div"); nn.append(el("div","num",fmt(score)),el("div","of","/ 10 điểm")); inn.append(nn); ring.append(inn);
+  const tx=el("div","rtext"), rk=el("span","rank",r.t); rk.style.background=r.bg; rk.style.color=r.c;
+  tx.append(rk,el("h2",null,auto?"Hết giờ – bài đã được tự động nộp":"Kết quả bài làm"),el("p",null,"Học sinh "+exam.name+" – Lớp "+exam.cls+" • "+MODES[exam.mode].name));
+  const rm=el("div","rmsg",r.msg); rm.style.color=r.c; rm.style.background=r.bg; rm.style.borderLeftColor=r.c; tx.append(rm);
+  top.append(ring,tx); card.append(top);
+  const st=el("div","stats");
+  const cells=[["Trắc nghiệm đúng",S.mcR+"/"+S.mcN],["Ý Đúng/Sai đúng",S.tfR+"/"+S.tfN]];
+  if(S.esM) cells.push(["Tự luận",fmt(S.esP)+"/"+fmt(S.esM)+" đ"]);
+  cells.push(["Thời gian làm",mmss(exam.used)]);
+  if(!S.esM) cells.push(["Tỉ lệ đúng",Math.round((S.mcR+S.tfR)/(S.mcN+S.tfN)*100)+"%"]);
+  cells.forEach(([k,v])=>{ const s=el("div","stat"); s.append(el("div","k",k),el("div","v",v)); st.append(s); });
+  card.append(st);
+  const ar=el("div","areas"); ar.append(el("div","lbl","Kết quả theo nội dung"));
+  const weak=[],strong=[],mid=[];
+  Object.keys(areaStat).map(Number).sort((a,b)=>a-b).forEach(a=>{
+    const s=areaStat[a], p=s.max?s.pt/s.max:0, row=el("div","arow"), bar=el("div","abar"), i=el("i");
+    i.style.width=Math.round(p*100)+"%"; i.style.background=p>=0.8?"#16a34a":p>=0.5?"#f59e0b":"#ef4444"; bar.append(i);
+    row.append(el("span",null,DATA.areas[a]),bar,el("span","mono",Math.round(p*100)+"%")); ar.append(row);
+    (p<0.5?weak:p>=0.8?strong:mid).push(DATA.areas[a]);
+  });
+  card.append(ar);
+  const cm=el("div","cmt"); cm.append(el("h3",null,"💬 Nhận xét của hệ thống")); const ul=el("ul"), add=t=>ul.append(el("li",null,t));
+  if(strong.length) add("Làm tốt: "+strong.join("; ")+".");
+  if(mid.length) add("Cần củng cố thêm: "+mid.join("; ")+".");
+  if(weak.length) add("Cần ôn lại kĩ: "+weak.join("; ")+".");
+  if(S.tfN && S.tfR/S.tfN<0.6) add("Phần Đúng/Sai còn nhiều ý sai – em cần đọc kĩ từng phát biểu, chú ý các từ như \"luôn\", \"chỉ\", \"bắt buộc\", \"không thể\".");
+  if(S.mcN && S.mcR/S.mcN<0.6) add("Phần trắc nghiệm còn yếu – hãy so sánh kĩ các phương án gần giống nhau và tự tính lại kết quả các đoạn chương trình.");
+  if(S.esM && S.esP/S.esM<0.5) add("Phần tự luận chưa tốt – xem lời giải mẫu, chú ý viết đủ ý; với bài lập trình cần nhập dữ liệu bằng int()/float() và in đúng kết quả.");
+  const unans=totalChoices()-answeredCount(); if(unans) add("Em còn bỏ trống "+unans+" mục – lần sau hãy phân bổ thời gian để trả lời hết.");
+  if(exam.used<MODES[exam.mode].minutes*60*0.35&&score<8) add("Em nộp bài khá nhanh – hãy dành thêm thời gian đọc kĩ đề.");
+  add("Bấm \"Chỉ câu làm sai\" để xem nhanh các câu cần sửa, đọc phần giải thích rồi làm lượt mới để củng cố.");
+  cm.append(ul); card.append(cm);
+  const act=el("div","ract"), b1=el("button","btn-blue","↻ Làm lượt mới"), b2=el("button","btn-sec","Xem đáp án & giải thích ↓");
+  b1.onclick=backHome; b2.onclick=()=>{ const f=$("filter"); window.scrollTo({top:f.getBoundingClientRect().top+window.scrollY-90,behavior:"smooth"}); };
+  act.append(b1,b2); card.append(act); box.append(card);
+}
+document.querySelectorAll(".fbtn").forEach(b=>b.addEventListener("click",()=>{ reviewFilter=b.dataset.f; document.querySelectorAll(".fbtn").forEach(x=>x.classList.toggle("on",x===b)); applyFilter(); }));
+function applyFilter(){ document.querySelectorAll("#qList .q").forEach(c=>c.classList.toggle("hidden",reviewFilter==="wrong"&&c.dataset.full==="1")); }
+function backHome(){
+  exam=null; reviewFilter="all"; document.querySelectorAll(".fbtn").forEach(x=>x.classList.toggle("on",x.dataset.f==="all"));
+  $("vExam").classList.add("hidden"); $("vStart").classList.remove("hidden"); $("hdTitle").textContent="KIỂM TRA – TIN HỌC 10";
+  renderHistory(); window.scrollTo({top:0});
+}
+
+/* ===== Lịch sử ===== */
+function loadHistory(){ try{ return JSON.parse(localStorage.getItem(HKEY)||"[]"); }catch(e){ return []; } }
+function saveHistory(){ const h=loadHistory(); h.unshift({n:exam.name,c:exam.cls,m:exam.mode,s:exam.score,u:exam.used,d:Date.now()}); try{ localStorage.setItem(HKEY,JSON.stringify(h.slice(0,50))); }catch(e){} }
+function renderHistory(){
+  const h=loadHistory(), body=$("histBody"); body.innerHTML="";
+  if(!h.length){ body.append(el("div","empty","Chưa có lượt kiểm tra nào trên máy này.")); return; }
+  const t=el("table","htable"), tr=el("tr"); ["Thời điểm","Họ tên","Lớp","Hình thức","Điểm","Thời gian"].forEach(x=>tr.append(el("th",null,x))); t.append(tr);
+  h.forEach(r=>{ const row=el("tr"); [new Date(r.d).toLocaleString('vi-VN'),r.n,r.c,(MODES[r.m]||{}).name||r.m,fmt(r.s),mmss(r.u)].forEach(x=>row.append(el("td",null,x))); t.append(row); });
+  body.append(t);
+  const clr=el("button","btn-link","Xoá lịch sử");
+  clr.onclick=()=>showModal("Xoá lịch sử?","Toàn bộ lịch sử kiểm tra trên máy này sẽ bị xoá và không khôi phục được.",[["Huỷ","btn-sec",hideModal],["Xoá","btn-red",()=>{ try{localStorage.removeItem(HKEY);}catch(e){} hideModal(); renderHistory(); }]]);
+  body.append(clr);
+}
+function showModal(title,text,buttons){ $("mTitle").textContent=title; $("mText").textContent=text; const a=$("mAct"); a.innerHTML=""; buttons.forEach(([t,c,fn])=>{ const b=el("button",c,t); b.onclick=fn; a.append(b); }); $("modal").classList.remove("hidden"); }
+function hideModal(){ $("modal").classList.add("hidden"); }
+window.addEventListener("beforeunload",e=>{ if(exam&&!exam.done){ e.preventDefault(); e.returnValue=""; } });
+renderNote(); renderHistory();
+</script>
+</body>
+</html>
