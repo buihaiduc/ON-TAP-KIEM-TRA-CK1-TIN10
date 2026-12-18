@@ -311,17 +311,31 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:10px 20px 3
 let py = null;
 const HARNESS = `
 import sys, io
+class _Tee:
+    def __init__(self, a, b):
+        self.a = a
+        self.b = b
+    def write(self, x):
+        self.a.write(x)
+        self.b.write(x)
+        return len(x)
+    def flush(self):
+        pass
 def __run_student(code, inputs):
     it = iter(inputs)
+    plain = io.StringIO()
+    con = io.StringIO()
     def _inp(prompt=''):
         try:
-            return next(it)
+            v = next(it)
         except StopIteration:
-            raise EOFError('Chương trình đòi nhập nhiều dữ liệu hơn bộ test')
-    out = io.StringIO()
+            con.write(str(prompt))
+            raise EOFError('Chương trình đòi nhập nhiều dữ liệu hơn số dòng đã cho')
+        con.write(str(prompt) + str(v) + '\\n')
+        return v
     g = {'__name__': '__main__', 'input': _inp}
     old = sys.stdout
-    sys.stdout = out
+    sys.stdout = _Tee(plain, con)
     err = None
     try:
         exec(compile(code, '<bai_lam>', 'exec'), g)
@@ -329,7 +343,7 @@ def __run_student(code, inputs):
         err = type(e).__name__ + ': ' + str(e)
     finally:
         sys.stdout = old
-    return [out.getvalue()[:4000], err]
+    return [plain.getvalue()[:4000], err, con.getvalue()[:4000]]
 `;
 self.onmessage = async (ev) => {
   const m = ev.data;
@@ -347,7 +361,7 @@ self.onmessage = async (ev) => {
       const fn = py.globals.get('__run_student');
       const r = fn(m.code, py.toPy(m.inputs));
       const arr = r.toJs(); r.destroy(); fn.destroy();
-      self.postMessage({ type: 'result', id: m.id, out: arr[0], err: arr[1] });
+      self.postMessage({ type: 'result', id: m.id, out: arr[0], err: arr[1], con: arr[2] });
     } catch (e) { self.postMessage({ type: 'result', id: m.id, out: '', err: String(e) }); }
   }
 };
@@ -405,16 +419,16 @@ function pyReady(timeoutMs){
   return new Promise(res=>{ PY.waiters.push(res); setTimeout(()=>res(PY.state==="ready"),timeoutMs); });
 }
 async function pyRun(code, inputs){
-  if(!(await pyReady(60000))) return {out:"",err:"__NOPY__"};
+  if(!(await pyReady(60000))) return {out:"",con:"",err:"__NOPY__"};
   const id=++PY.seq;
   return new Promise(res=>{
     const timer=setTimeout(()=>{
       delete PY.pending[id];
       try{ PY.worker.terminate(); }catch(e){}
       PY.state="idle"; PY.worker=null; pyStart();           // khởi động lại trình chạy
-      res({out:"",err:"Chương trình chạy quá lâu (có thể bị lặp vô hạn) nên đã bị dừng."});
+      res({out:"",con:"",err:"Chương trình chạy quá lâu (có thể bị lặp vô hạn) nên đã bị dừng."});
     },RUN_TIMEOUT);
-    PY.pending[id]=m=>{ clearTimeout(timer); res({out:m.out||"",err:m.err||null}); };
+    PY.pending[id]=m=>{ clearTimeout(timer); res({out:m.out||"",con:m.con||"",err:m.err||null}); };
     PY.worker.postMessage({type:'run',id,code,inputs});
   });
 }
@@ -603,10 +617,10 @@ function renderES(it,card,review){
         btn.disabled=true; outp.textContent="Đang chạy…";
         const lines=inp.value.split("\n").map(s=>s.replace(/\r/g,"")).filter((s,i,a)=>!(i===a.length-1&&s===""));
         const r=await pyRun(ta.value,lines);
-        outp.textContent=r.out||"";
-        if(r.err&&r.err!=="__NOPY__"){ outp.append(el("span","err",(r.out?"\n":"")+"Lỗi: "+r.err)); }
+        outp.textContent=r.con||"";
+        if(r.err&&r.err!=="__NOPY__"){ outp.append(el("span","err",(r.con&&!r.con.endsWith("\n")?"\n":"")+"Lỗi: "+r.err)); }
         if(r.err==="__NOPY__") outp.textContent="Không tải được trình chạy Python.";
-        if(!r.out&&!r.err) outp.textContent="(Chương trình không in ra gì)";
+        if(!r.con&&!r.err) outp.textContent="(Chương trình không in ra gì)";
         btn.disabled=PY.state!=="ready";
       });
       rb.append(row,outp,st); box.append(rb);
@@ -673,7 +687,7 @@ async function gradeCode(q,code){
     if(!r.err && r.out.trim()) ranOk=true;
     t.expect.forEach(ex=>{
       const ok=!r.err && checkExp(ex,r.out); if(ok) passed++;
-      const detail="Dữ liệu vào: "+t.desc+"\nMáy in ra: "+(r.out.trim()?r.out.trim():"(không in gì)")+(r.err?"\nLỗi: "+r.err:"");
+      const detail="Dữ liệu vào: "+t.desc+"\nMàn hình chạy chương trình:\n"+(r.con.trim()?r.con.trim():"(không in gì)")+(r.err?"\nLỗi: "+r.err:"");
       items.push({name:"Bộ test "+t.desc+": "+ex.name,ok,pt:+(1.25/total).toFixed(2),detail});
     });
   }
